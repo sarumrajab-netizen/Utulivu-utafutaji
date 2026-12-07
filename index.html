@@ -134,12 +134,6 @@
       border: 1px solid var(--border);
       border-radius: 14px;
       padding: 16px;
-      transition: transform 0.12s ease, border-color 0.12s ease;
-    }
-
-    .member-card:hover {
-      border-color: rgba(245, 158, 11, 0.55);
-      transform: translateY(-1px);
     }
 
     .member-top {
@@ -197,7 +191,7 @@
       background: var(--card);
       border: 1px dashed var(--border);
       border-radius: 14px;
-      padding: 28px 18px;
+      padding: 24px 18px;
       text-align: center;
       color: var(--muted);
       font-size: 14px;
@@ -216,21 +210,21 @@
     <div class="header">
       <div class="badge">KIKUNDI CHA UTULIVU MAWEMERU • KIUMA</div>
       <h1>Utafutaji wa Taarifa za Wanachama</h1>
-      <p class="subtitle">Andika jina, namba ya uanachama, simu, au eneo ili kutafuta rekodi ya mwanachama moja kwa moja.</p>
+      <p class="subtitle">Andika namba ya uanachama au jina la mwanachama ili kuona taarifa zake pekee.</p>
     </div>
 
     <div class="search-box">
       <input
         type="search"
         id="searchInput"
-        placeholder="Tafuta kwa jina, namba ya utambulisho, au simu..."
+        placeholder="Andika namba au jina la mwanachama..."
         autocomplete="off"
       />
       <button type="button" class="clear-btn" id="clearBtn">Futa</button>
     </div>
 
     <div class="status" id="statusBar">
-      <span id="statusText">Inapakia orodha ya wanachama...</span>
+      <span id="statusText">Inaandaa mfumo wa utafutaji...</span>
       <span id="countText"></span>
     </div>
 
@@ -310,7 +304,7 @@
       let nameIdx = lower.findIndex(h => h.includes("jina") || h.includes("name"));
       let idIdx = lower.findIndex(h => h.includes("namba") || h.includes("id") || h.includes("utambulisho"));
 
-      if (nameIdx === -1) nameIdx = hdrs.length > 1 ? 1 : 0;
+      if (nameIdx === -1) nameIdx = hdrs.length > 2 ? 2 : (hdrs.length > 1 ? 1 : 0);
       if (idIdx === -1) idIdx = 0;
 
       return { nameIdx, idIdx };
@@ -318,28 +312,33 @@
 
     function renderList(query = "") {
       const q = query.trim().toLowerCase();
-      const filtered = !q
-        ? rows
-        : rows.filter(r => r.some(cell => String(cell).toLowerCase().includes(q)));
 
-      countTextEl.textContent = `Matokeo: ${filtered.length} / ${rows.length}`;
+      if (!q) {
+        countTextEl.textContent = "";
+        resultsEl.innerHTML = "";
+        return;
+      }
+
+      const filtered = rows.filter(r =>
+        r.some(cell => String(cell).toLowerCase().includes(q))
+      );
+
+      countTextEl.textContent = `Aliyepatikana: ${filtered.length}`;
 
       if (!filtered.length) {
-        resultsEl.innerHTML = `<div class="empty-state">Hakuna mwanachama aliyepatikana kwa utafutaji "<strong>${escapeHtml(query)}</strong>".</div>`;
+        resultsEl.innerHTML = `<div class="empty-state">Hakuna mwanachama aliyepatikana kwa "<strong>${escapeHtml(query)}</strong>".</div>`;
         return;
       }
 
       const { nameIdx, idIdx } = findPrimaryIndexes(headers);
-      const maxShow = 100;
-      const visibleRows = filtered.slice(0, maxShow);
 
-      resultsEl.innerHTML = visibleRows.map(r => {
-        const title = r[nameIdx] || r[0] || "Mwanachama";
-        const badge = idIdx !== nameIdx && r[idIdx] ? r[idIdx] : "";
+      resultsEl.innerHTML = filtered.map(r => {
+        const title = r[nameIdx] || r[1] || r[0] || "Mwanachama";
+        const badge = r[idIdx] || r[0] || "";
 
         const fieldsHtml = headers
           .map((h, idx) => {
-            if (idx === nameIdx || (idx === idIdx && badge)) return "";
+            if (idx === nameIdx || idx === idIdx) return "";
             const val = r[idx];
             if (!val) return "";
             return `
@@ -362,16 +361,12 @@
           </div>
         `;
       }).join("");
-
-      if (filtered.length > maxShow) {
-        resultsEl.innerHTML += `<div class="empty-state">Yanaonyeshwa matokeo ${maxShow} ya kwanza kati ya ${filtered.length}. Andika jina au namba maalum kuchuja zaidi.</div>`;
-      }
     }
 
     async function loadMembers() {
       try {
         statusBarEl.classList.remove("error", "ok");
-        statusTextEl.textContent = "Inapakua taarifa kutoka Google Sheet...";
+        statusTextEl.textContent = "Inaandaa mfumo...";
 
         const cacheBuster = `${SHEET_CSV_URL}${SHEET_CSV_URL.includes("?") ? "&" : "?"}_t=${Date.now()}`;
         const response = await fetch(cacheBuster);
@@ -390,11 +385,11 @@
         rows = table.slice(1);
 
         statusBarEl.classList.add("ok");
-        statusTextEl.textContent = "Data imepakiwa vizuri. Tayari kwa utafutaji.";
+        statusTextEl.textContent = "Tayari. Andika namba au jina kutafuta.";
         renderList(searchInput.value);
       } catch (err) {
         statusBarEl.classList.add("error");
-        statusTextEl.textContent = "Imeshindwa kusoma Google Sheet. Hakikisha sheet imeshirikiwa kwa mtu yeyote mwenye link (Viewer) au imechapishwa (Publish to web).";
+        statusTextEl.textContent = "Imeshindwa kusoma Google Sheet.";
         resultsEl.innerHTML = `<div class="empty-state">${escapeHtml(err.message)}</div>`;
       }
     }
