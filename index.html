@@ -1,0 +1,1006 @@
+<!DOCTYPE html>
+<html lang="sw">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>KIKUNDI CHA UTULIVU (KIUMA) — Tovuti ya Utafutaji wa Wanachama</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+          },
+          colors: {
+            navy: {
+              850: '#0d1b36',
+              900: '#091428',
+              950: '#050c1a',
+            },
+            bronze: {
+              400: '#d4a24c',
+              500: '#be8a32',
+              600: '#9c6e22',
+            },
+          },
+        },
+      },
+    };
+  </script>
+  <style>
+    /* Subtle tactile polish for mobile-first cards and smooth transitions */
+    .card-enter {
+      animation: fadeSlideUp 0.24s ease-out both;
+    }
+    @keyframes fadeSlideUp {
+      from {
+        opacity: 0;
+        transform: translateY(8px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+    /* Custom scrollbar for desktop while staying clean on mobile */
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: rgba(148, 163, 184, 0.45);
+      border-radius: 9999px;
+    }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-900 dark:bg-navy-950 dark:text-slate-100 min-h-screen flex flex-col selection:bg-bronze-500/20 selection:text-bronze-600">
+  <!-- Top Navigation & Brand Header -->
+  <header class="bg-gradient-to-br from-navy-900 via-navy-850 to-navy-950 text-white border-b border-bronze-500/30 shadow-lg">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 pt-5 pb-7 sm:py-8">
+      <div class="flex items-start justify-between gap-3">
+        <div class="flex items-center gap-3.5">
+          <!-- Custom KIUMA Shield Emblem -->
+          <div class="w-12 h-12 sm:w-14 sm:h-14 rounded-2xl bg-gradient-to-tr from-bronze-600 to-bronze-400 p-[2px] shadow-md shrink-0">
+            <div class="w-full h-full rounded-[14px] bg-navy-900 flex items-center justify-center">
+              <svg class="w-7 h-7 sm:w-8 sm:h-8 text-bronze-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M12 3l7.5 3.5v5.5c0 5.1-3.2 9.6-7.5 11-4.3-1.4-7.5-5.9-7.5-11V6.5L12 3z" />
+                <path stroke-linecap="round" stroke-linejoin="round" d="M9.5 12.5l1.8 1.8 3.4-3.8" />
+              </svg>
+            </div>
+          </div>
+          <div>
+            <div class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-semibold tracking-wide uppercase bg-bronze-500/15 text-bronze-400 border border-bronze-500/30 mb-1">
+              Utulivu Ndio Nguvu • Bila Kuchoka
+            </div>
+            <h1 class="text-xl sm:text-3xl font-extrabold tracking-tight text-white leading-tight">
+              KIKUNDI CHA UTULIVU (KIUMA)
+            </h1>
+            <p class="text-sm sm:text-base text-slate-300 mt-0.5 font-medium">
+              Tovuti ya Utafutaji wa Wanachama
+            </p>
+          </div>
+        </div>
+
+        <!-- Theme Toggle & Data Sync Actions -->
+        <div class="flex items-center gap-2 shrink-0">
+          <button
+            id="themeToggleBtn"
+            type="button"
+            aria-label="Badili muonekano wa mwanga au giza"
+            title="Badili Mwanga / Giza"
+            class="p-2.5 sm:px-3 sm:py-2 rounded-xl bg-white/10 hover:bg-white/15 active:scale-95 text-slate-200 border border-white/15 transition flex items-center gap-1.5 text-xs font-semibold"
+          >
+            <svg id="sunIcon" class="w-4 h-4 hidden dark:block text-bronze-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z" />
+            </svg>
+            <svg id="moonIcon" class="w-4 h-4 block dark:hidden text-bronze-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z" />
+            </svg>
+            <span class="hidden md:inline" id="themeLabel">Giza</span>
+          </button>
+
+          <button
+            id="openImportBtn"
+            type="button"
+            class="p-2.5 sm:px-3.5 sm:py-2 rounded-xl bg-bronze-500 hover:bg-bronze-400 active:scale-95 text-navy-950 font-bold text-xs sm:text-sm shadow-md shadow-bronze-500/20 transition flex items-center gap-1.5"
+          >
+            <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m4-4v12" />
+            </svg>
+            <span>Pakia / Unganisha CSV</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Prominent Search Box -->
+      <div class="mt-6">
+        <label for="searchInput" class="block text-xs sm:text-sm font-semibold text-bronze-400 mb-2">
+          Tafuta kwa Namba ya Uwanachama au Jina Kamili (mfano: Utulivu-0003, Abelly, Salum)
+        </label>
+        <div class="relative flex items-center">
+          <span class="absolute left-4 text-slate-400 pointer-events-none">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35m1.85-5.15a7 7 0 11-14 0 7 7 0 0114 0z" />
+            </svg>
+          </span>
+          <input
+            id="searchInput"
+            type="search"
+            autocomplete="off"
+            placeholder="Andika namba (Utulivu-0001) au jina la mwanachama..."
+            class="w-full pl-12 pr-24 py-3.5 sm:py-4 rounded-2xl bg-white dark:bg-navy-900 text-slate-900 dark:text-white placeholder-slate-400 dark:placeholder-slate-500 text-sm sm:text-base font-medium border-2 border-transparent focus:border-bronze-400 focus:outline-none shadow-xl transition"
+          />
+          <button
+            id="clearSearchBtn"
+            type="button"
+            aria-label="Futa utafutaji"
+            class="hidden absolute right-3 px-3 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 dark:bg-navy-850 dark:hover:bg-slate-800 text-slate-700 dark:text-slate-200 text-xs font-bold transition active:scale-95"
+          >
+            Futa
+          </button>
+        </div>
+
+        <!-- Quick-Filter Chips & Sample IDs -->
+        <div class="mt-3.5 flex flex-wrap items-center gap-2">
+          <span class="text-xs text-slate-300 font-medium mr-0.5">Haraka:</span>
+          <button type="button" data-quick="" class="quick-chip active-chip px-3 py-1.5 rounded-full text-xs font-semibold transition">
+            Wote (<span id="totalCountBadge">0</span>)
+          </button>
+          <button type="button" data-quick="Utulivu-0001" class="quick-chip px-3 py-1.5 rounded-full text-xs font-semibold transition">
+            Utulivu-0001
+          </button>
+          <button type="button" data-quick="Utulivu-0003" class="quick-chip px-3 py-1.5 rounded-full text-xs font-semibold transition">
+            Utulivu-0003 (Abelly)
+          </button>
+          <button type="button" data-quick="Utulivu-0193" class="quick-chip px-3 py-1.5 rounded-full text-xs font-semibold transition">
+            Utulivu-0193 (Salum)
+          </button>
+          <button type="button" data-quick="kiongozi" class="quick-chip px-3 py-1.5 rounded-full text-xs font-semibold transition">
+            Viongozi / Kamati
+          </button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="flex-1 max-w-5xl w-full mx-auto px-4 sm:px-6 py-6 sm:py-8">
+    <!-- Data Source Status Banner -->
+    <div id="sourceBanner" class="mb-5 p-3.5 sm:px-4 rounded-2xl bg-white dark:bg-navy-900 border border-slate-200/80 dark:border-slate-800 shadow-sm flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2.5 text-xs sm:text-sm">
+      <div class="flex items-center gap-2.5">
+        <span class="inline-block w-2.5 h-2.5 rounded-full bg-emerald-500 shrink-0"></span>
+        <div>
+          <span class="font-semibold text-slate-800 dark:text-slate-200">Chanzo cha Data:</span>
+          <span id="dataSourceLabel" class="text-slate-600 dark:text-slate-400">Rekodi za Awali za KIUMA (Utulivu Nguvu Moja)</span>
+        </div>
+      </div>
+      <div class="flex items-center justify-between sm:justify-end gap-3 text-slate-600 dark:text-slate-300">
+        <span id="resultsSummary" class="font-semibold text-navy-900 dark:text-bronze-400">Inaonyesha wanachama...</span>
+        <button
+          id="copyLinkBtn"
+          type="button"
+          class="text-bronze-600 dark:text-bronze-400 hover:underline font-semibold flex items-center gap-1"
+        >
+          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z" />
+          </svg>
+          <span>Nakili Kiungo</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Inline Toast / Status Message (replaces alert()) -->
+    <div id="toastMessage" class="hidden mb-5 px-4 py-3 rounded-2xl text-xs sm:text-sm font-semibold border transition"></div>
+
+    <!-- Member Cards Grid -->
+    <section id="resultsGrid" aria-live="polite" class="grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-5"></section>
+
+    <!-- Empty State -->
+    <div id="emptyState" class="hidden text-center py-14 px-6 rounded-3xl bg-white dark:bg-navy-900 border border-slate-200/80 dark:border-slate-800 shadow-sm mt-2">
+      <div class="w-14 h-14 rounded-2xl bg-navy-900/5 dark:bg-white/5 text-bronze-500 mx-auto flex items-center justify-center mb-3.5">
+        <svg class="w-7 h-7" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M9.172 16.172a4 4 0 015.656 0M9 10h.01M15 10h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+        </svg>
+      </div>
+      <h2 class="text-base sm:text-lg font-bold text-slate-900 dark:text-white">Hakuna mwanachama aliyepatikana</h2>
+      <p id="emptyQueryHint" class="text-xs sm:text-sm text-slate-500 dark:text-slate-400 mt-1 max-w-md mx-auto">
+        Jaribu kuandika namba kamili (mfano <span class="font-semibold">Utulivu-0003</span>) au sehemu ya jina, kisha bofya kitufe cha kuonyesha wote.
+      </p>
+      <button
+        id="resetEmptyBtn"
+        type="button"
+        class="mt-4 px-4 py-2.5 rounded-xl bg-navy-900 dark:bg-bronze-500 text-white dark:text-navy-950 text-xs sm:text-sm font-bold hover:opacity-95 transition active:scale-95"
+      >
+        Onyesha Wanachama Wote
+      </button>
+    </div>
+  </main>
+
+  <!-- Footer -->
+  <footer class="bg-white dark:bg-navy-900 border-t border-slate-200 dark:border-slate-800 py-5 px-4 text-center text-xs text-slate-500 dark:text-slate-400">
+    <p class="font-semibold text-slate-700 dark:text-slate-300">KIKUNDI CHA UTULIVU (KIUMA) • UTULIVU NGUVU MOJA</p>
+    <p class="mt-0.5">Utafutaji salama wa taarifa za wanachama bila kuharibu orodha kuu ya uongozi.</p>
+  </footer>
+
+  <!-- Modal: Import / Connect Google Sheets CSV -->
+  <div id="importModal" class="hidden fixed inset-0 z-50 bg-navy-950/75 backdrop-blur-xs flex items-end sm:items-center justify-center p-0 sm:p-4">
+    <div class="w-full sm:max-w-2xl bg-white dark:bg-navy-900 rounded-t-3xl sm:rounded-3xl border border-slate-200 dark:border-slate-800 shadow-2xl max-h-[92vh] flex flex-col overflow-hidden">
+      <!-- Modal Header -->
+      <div class="px-5 py-4 border-b border-slate-200 dark:border-slate-800 flex items-center justify-between">
+        <div>
+          <h2 class="text-base sm:text-lg font-extrabold text-slate-900 dark:text-white">
+            Unganisha Google Sheets CSV au Bandika Data
+          </h2>
+          <p class="text-xs text-slate-500 dark:text-slate-400">
+            Pakia taarifa hai za <em>Orodha ya Wanachama</em> bila kuwapa watu ruhusa ya kuhariri jedwali.
+          </p>
+        </div>
+        <button
+          id="closeImportBtn"
+          type="button"
+          aria-label="Funga dirisha"
+          class="p-2 rounded-xl text-slate-500 hover:bg-slate-100 dark:hover:bg-navy-850 transition"
+        >
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+
+      <!-- Modal Body -->
+      <div class="p-5 overflow-y-auto space-y-5 text-xs sm:text-sm">
+        <!-- Option 1: Published Google Sheets CSV URL -->
+        <div class="p-4 rounded-2xl bg-slate-50 dark:bg-navy-850/70 border border-slate-200/80 dark:border-slate-800 space-y-2.5">
+          <label for="csvUrlInput" class="block font-bold text-slate-900 dark:text-white">
+            1. Kiungo cha Google Sheets kilichochapishwa kama CSV (Published CSV URL)
+          </label>
+          <p class="text-xs text-slate-500 dark:text-slate-400">
+            Kwenye Google Sheets: <strong>File → Share → Publish to web</strong>, chagua kichupo cha wanachama na umbizo la <strong>Comma-separated values (.csv)</strong>, kisha bandika kiungo hapa.
+          </p>
+          <div class="flex flex-col sm:flex-row gap-2 pt-1">
+            <input
+              id="csvUrlInput"
+              type="url"
+              placeholder="https://docs.google.com/spreadsheets/d/.../pub?output=csv"
+              class="flex-1 px-3.5 py-2.5 rounded-xl bg-white dark:bg-navy-900 border border-slate-300 dark:border-slate-700 text-slate-900 dark:text-white focus:outline-none focus:border-bronze-500"
+            />
+            <button
+              id="fetchCsvUrlBtn"
+              type="button"
+              class="px-4 py-2.5 rounded-xl bg-navy-900 dark:bg-bronze-500 text-white dark:text-navy-950 font-bold hover:opacity-95 transition shrink-0"
+            >
+              Vuta CSV
+            </button>
+          </div>
+        </div>
+
+        <!-- Option 2: Paste CSV Rows Directly -->
+        <div class="p-4 rounded-2xl bg-slate-50 dark:bg-navy-850/70 border border-slate-200/80 dark:border-slate-800 space-y-2.5">
+          <div class="flex items-center justify-between gap-2">
+            <label for="csvPasteTextarea" class="block font-bold text-slate-900 dark:text-white">
+              2. Au bandika mistari ya CSV moja kwa moja
+            </label>
+            <button
+              id="fillSampleCsvBtn"
+              type="button"
+              class="text-xs font-semibold text-bronze-600 dark:text-bronze-400 hover:underline"
+            >
+              Jaza mfano wa CSV
+            </button>
+          </div>
+          <p class="text-xs text-slate-500 dark:text-slate-400">
+            Safu zinazotambuliwa: <code>Namba, Jina Kamili, Kiungo cha Picha, Hakiki Picha, Simu, Mtaa, NIDA, Tarehe ya Kujiunga, Hali, Maelezo</code>.
+          </p>
+          <textarea
+            id="csvPasteTextarea"
+            rows="6"
+            placeholder="Utulivu-0003,ABELLY LUHENDEDE,https://..., ,741204327,Mawemeru,-,2023-02-10,Hai,Kiongozi kamati ya maafa"
+            class="w-full px-3.5 py-2.5 rounded-xl bg-white dark:bg-navy-900 border border-slate-300 dark:border-slate-700 font-mono text-xs text-slate-900 dark:text-white focus:outline-none focus:border-bronze-500"
+          ></textarea>
+          <div class="flex flex-wrap items-center justify-between gap-2 pt-1">
+            <button
+              id="restoreDefaultBtn"
+              type="button"
+              class="px-3.5 py-2 rounded-xl border border-slate-300 dark:border-slate-700 text-slate-700 dark:text-slate-300 font-semibold hover:bg-slate-100 dark:hover:bg-navy-800 transition"
+            >
+              Rejesha Data ya Awali
+            </button>
+            <button
+              id="applyPastedCsvBtn"
+              type="button"
+              class="px-4 py-2.5 rounded-xl bg-bronze-500 hover:bg-bronze-400 text-navy-950 font-bold transition"
+            >
+              Hifadhi na Tumia Data Hii
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    /**
+     * KIUMA Member Lookup Portal Application
+     * Supports instant search by Membership Number (Namba ya Uwanachama) or Full/Partial Name,
+     * quick-filter chips, URL query sync (?q=), CSV pasting, and published Google Sheets CSV loading.
+     */
+    (function () {
+      const STORAGE_KEY_MEMBERS = 'kiuma_members_v1';
+      const STORAGE_KEY_SOURCE = 'kiuma_source_label_v1';
+      const STORAGE_KEY_URL = 'kiuma_csv_url_v1';
+      const STORAGE_KEY_THEME = 'kiuma_theme_v1';
+
+      // Initial KIUMA member dataset (includes requested members and sample records)
+      const DEFAULT_MEMBERS = [
+        {
+          namba: 'Utulivu-0001',
+          jina: 'ABDALLA JUMA',
+          picha: '',
+          simu: '0754 110 201',
+          mtaa: 'Nyarugusu Kati',
+          nida: '19880412-45102-00014-21',
+          tarehe: '2022-05-14',
+          hali: 'Hai',
+          maelezo: 'Mwanachama mwanzilishi • Mshiriki kamati ya maendeleo'
+        },
+        {
+          namba: 'Utulivu-0002',
+          jina: 'ABDALLAH MASHAMBA',
+          picha: '',
+          simu: '0762 309 418',
+          mtaa: 'Mawemeru',
+          nida: '19850922-45102-00028-19',
+          tarehe: '2022-05-14',
+          hali: 'Hai',
+          maelezo: 'Mwanachama hai • Mchangiaji wa dharura'
+        },
+        {
+          namba: 'Utulivu-0003',
+          jina: 'ABELLY LUHENDEDE',
+          picha: 'https://placehold.co/240x240/091428/d4a24c?text=AL',
+          simu: '0741 204 327',
+          mtaa: 'Mawemeru',
+          nida: '-',
+          tarehe: '2022-06-02',
+          hali: 'Hai',
+          maelezo: 'Kiongozi kamati ya maafa'
+        },
+        {
+          namba: 'Utulivu-0004',
+          jina: 'AGUSTINO MASULUBE',
+          picha: '',
+          simu: '0713 558 902',
+          mtaa: 'Buselesele',
+          nida: '19900117-45102-00041-10',
+          tarehe: '2022-07-19',
+          hali: 'Hai',
+          maelezo: 'Mwanachama hai • Mratibu wa mikutano ya mtaa'
+        },
+        {
+          namba: 'Utulivu-0005',
+          jina: 'AHMEDY MWALALIKA',
+          picha: '',
+          simu: '0786 712 634',
+          mtaa: 'Nyarugusu Mashariki',
+          nida: '19871103-45102-00059-25',
+          tarehe: '2022-08-11',
+          hali: 'Hai',
+          maelezo: 'Mwanachama hai • Mjumbe wa nidhamu'
+        },
+        {
+          namba: 'Utulivu-0017',
+          jina: 'ATHUMAN HARUNA',
+          picha: '',
+          simu: '0759 884 120',
+          mtaa: 'Geita Road',
+          nida: '19920629-45102-00173-14',
+          tarehe: '2023-01-25',
+          hali: 'Hai',
+          maelezo: 'Mwanachama hai • Kamati ya uhamasishaji'
+        },
+        {
+          namba: 'Utulivu-0056',
+          jina: 'FATUMA HAMADY',
+          picha: '',
+          simu: '0768 419 775',
+          mtaa: 'Nyarugusu Magharibi',
+          nida: '19940308-45102-00562-18',
+          tarehe: '2023-06-10',
+          hali: 'Hai',
+          maelezo: 'Mwanachama hai • Mweka hazina msaidizi'
+        },
+        {
+          namba: 'Utulivu-0193',
+          jina: 'SALUM RAJAB',
+          picha: 'https://placehold.co/240x240/0d1b36/f8fafc?text=SR',
+          simu: '0756 244 098',
+          mtaa: 'Geita',
+          nida: '-',
+          tarehe: '2024-03-18',
+          hali: 'Hai',
+          maelezo: 'Mwanachama hai • Kiongozi wa zamu Geita'
+        }
+      ];
+
+      // DOM References
+      const searchInput = document.getElementById('searchInput');
+      const clearSearchBtn = document.getElementById('clearSearchBtn');
+      const resultsGrid = document.getElementById('resultsGrid');
+      const emptyState = document.getElementById('emptyState');
+      const emptyQueryHint = document.getElementById('emptyQueryHint');
+      const resetEmptyBtn = document.getElementById('resetEmptyBtn');
+      const totalCountBadge = document.getElementById('totalCountBadge');
+      const resultsSummary = document.getElementById('resultsSummary');
+      const dataSourceLabel = document.getElementById('dataSourceLabel');
+      const toastMessage = document.getElementById('toastMessage');
+      const copyLinkBtn = document.getElementById('copyLinkBtn');
+      const quickChips = Array.from(document.querySelectorAll('.quick-chip'));
+
+      // Modal & Theme DOM References
+      const importModal = document.getElementById('importModal');
+      const openImportBtn = document.getElementById('openImportBtn');
+      const closeImportBtn = document.getElementById('closeImportBtn');
+      const csvUrlInput = document.getElementById('csvUrlInput');
+      const fetchCsvUrlBtn = document.getElementById('fetchCsvUrlBtn');
+      const csvPasteTextarea = document.getElementById('csvPasteTextarea');
+      const fillSampleCsvBtn = document.getElementById('fillSampleCsvBtn');
+      const applyPastedCsvBtn = document.getElementById('applyPastedCsvBtn');
+      const restoreDefaultBtn = document.getElementById('restoreDefaultBtn');
+      const themeToggleBtn = document.getElementById('themeToggleBtn');
+      const themeLabel = document.getElementById('themeLabel');
+
+      // Application State
+      let members = loadInitialMembers();
+      let activeQuickFilter = '';
+      let toastTimer = null;
+
+      function loadInitialMembers() {
+        try {
+          const saved = localStorage.getItem(STORAGE_KEY_MEMBERS);
+          if (saved) {
+            const parsed = JSON.parse(saved);
+            if (Array.isArray(parsed) && parsed.length > 0) {
+              const savedSource = localStorage.getItem(STORAGE_KEY_SOURCE);
+              if (savedSource) dataSourceLabel.textContent = savedSource;
+              return parsed;
+            }
+          }
+        } catch (err) {
+          console.warn('Could not load saved members:', err);
+        }
+        return [...DEFAULT_MEMBERS];
+      }
+
+      function persistMembers(list, sourceName) {
+        try {
+          localStorage.setItem(STORAGE_KEY_MEMBERS, JSON.stringify(list));
+          localStorage.setItem(STORAGE_KEY_SOURCE, sourceName);
+        } catch (err) {
+          console.warn('Could not persist members:', err);
+        }
+      }
+
+      // Show non-blocking notification banner
+      function showToast(msg, type = 'success') {
+        if (!toastMessage) return;
+        clearTimeout(toastTimer);
+        toastMessage.textContent = msg;
+        toastMessage.className = 'mb-5 px-4 py-3 rounded-2xl text-xs sm:text-sm font-semibold border transition block';
+        if (type === 'error') {
+          toastMessage.classList.add(
+            'bg-rose-50', 'text-rose-800', 'border-rose-200',
+            'dark:bg-rose-950/60', 'dark:text-rose-200', 'dark:border-rose-800'
+          );
+        } else {
+          toastMessage.classList.add(
+            'bg-emerald-50', 'text-emerald-800', 'border-emerald-200',
+            'dark:bg-emerald-950/60', 'dark:text-emerald-200', 'dark:border-emerald-800'
+          );
+        }
+        toastTimer = setTimeout(() => {
+          toastMessage.classList.add('hidden');
+        }, 4500);
+      }
+
+      // Escape HTML to prevent XSS when rendering user/CSV fields
+      function escapeHtml(value) {
+        return String(value ?? '')
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;')
+          .replace(/'/g, '&#39;');
+      }
+
+      // Generate initials from a full name
+      function getInitials(name) {
+        const parts = String(name || '')
+          .trim()
+          .split(/\s+/)
+          .filter(Boolean);
+        if (parts.length === 0) return 'KM';
+        if (parts.length === 1) return parts[0].slice(0, 2).toUpperCase();
+        return (parts[0][0] + parts[parts.length - 1][0]).toUpperCase();
+      }
+
+      // Filter members by search text (Namba ya Uwanachama or Jina Kamili or Mtaa/Maelezo)
+      function getFilteredMembers() {
+        const query = searchInput.value.trim().toLowerCase();
+        return members.filter((m) => {
+          const namba = (m.namba || '').toLowerCase();
+          const jina = (m.jina || '').toLowerCase();
+          const mtaa = (m.mtaa || '').toLowerCase();
+          const maelezo = (m.maelezo || '').toLowerCase();
+
+          if (!query) return true;
+          return (
+            namba.includes(query) ||
+            jina.includes(query) ||
+            mtaa.includes(query) ||
+            maelezo.includes(query)
+          );
+        });
+      }
+
+      // Render member cards
+      function renderMembers() {
+        totalCountBadge.textContent = String(members.length);
+        const query = searchInput.value.trim();
+        clearSearchBtn.classList.toggle('hidden', query.length === 0);
+
+        const filtered = getFilteredMembers();
+        resultsGrid.innerHTML = '';
+
+        if (filtered.length === 0) {
+          emptyState.classList.remove('hidden');
+          resultsSummary.textContent = 'Matokeo 0 kati ya ' + members.length;
+          emptyQueryHint.innerHTML = query
+            ? `Hakuna mwanachama aliyelingana na <span class="font-bold text-slate-800 dark:text-slate-200">"${escapeHtml(query)}"</span>.`
+            : 'Hakuna rekodi zilizopakiwa kwa sasa.';
+          return;
+        }
+
+        emptyState.classList.add('hidden');
+        resultsSummary.textContent = query
+          ? `Imepatikana ${filtered.length} kati ya ${members.length}`
+          : `Jumla ya wanachama: ${filtered.length}`;
+
+        const fragment = document.createDocumentFragment();
+
+        filtered.forEach((member) => {
+          const card = document.createElement('article');
+          card.className =
+            'card-enter rounded-3xl bg-white dark:bg-navy-900 border border-slate-200/90 dark:border-slate-800 shadow-sm hover:shadow-md hover:border-bronze-400/60 transition p-4 sm:p-5 flex flex-col justify-between gap-4';
+
+          const initials = escapeHtml(getInitials(member.jina));
+          const hasPhoto = typeof member.picha === 'string' && /^https?:\/\//i.test(member.picha.trim());
+          const statusText = (member.hali || 'Hai').trim();
+          const isActive = statusText.toLowerCase() === 'hai' || statusText.toLowerCase() === 'active';
+
+          const statusBadgeClass = isActive
+            ? 'bg-emerald-50 text-emerald-700 border-emerald-200 dark:bg-emerald-950/60 dark:text-emerald-300 dark:border-emerald-800'
+            : 'bg-amber-50 text-amber-800 border-amber-200 dark:bg-amber-950/60 dark:text-amber-300 dark:border-amber-800';
+
+          const avatarHtml = hasPhoto
+            ? `
+              <div class="relative w-14 h-14 sm:w-16 sm:h-16 rounded-2xl overflow-hidden bg-navy-900 text-bronze-400 font-extrabold text-lg flex items-center justify-center shrink-0 border border-bronze-500/30">
+                <img
+                  src="${escapeHtml(member.picha.trim())}"
+                  alt="Picha ya ${escapeHtml(member.jina)}"
+                  class="w-full h-full object-cover"
+                  onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
+                />
+                <span class="hidden w-full h-full items-center justify-center">${initials}</span>
+              </div>
+            `
+            : `
+              <div class="w-14 h-14 sm:w-16 sm:h-16 rounded-2xl bg-gradient-to-br from-navy-900 to-navy-850 text-bronze-400 font-extrabold text-lg sm:text-xl flex items-center justify-center shrink-0 border border-bronze-500/30 shadow-inner">
+                ${initials}
+              </div>
+            `;
+
+          card.innerHTML = `
+            <div>
+              <!-- Top Row: Avatar + ID + Name + Status -->
+              <div class="flex items-start gap-3.5">
+                ${avatarHtml}
+                <div class="min-w-0 flex-1">
+                  <div class="flex flex-wrap items-center justify-between gap-2">
+                    <span class="inline-flex items-center px-2.5 py-0.5 rounded-lg text-xs font-bold bg-navy-900/5 dark:bg-white/10 text-navy-900 dark:text-bronze-400">
+                      ${escapeHtml(member.namba || '-')}
+                    </span>
+                    <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-[11px] font-bold border ${statusBadgeClass}">
+                      ${escapeHtml(statusText)}
+                    </span>
+                  </div>
+                  <h2 class="text-base sm:text-lg font-extrabold text-slate-900 dark:text-white mt-1.5 break-words">
+                    ${escapeHtml(member.jina || 'Jina Halijawekwa')}
+                  </h2>
+                </div>
+              </div>
+
+              <!-- Details Grid -->
+              <dl class="mt-4 pt-3.5 border-t border-slate-100 dark:border-slate-800/90 grid grid-cols-1 sm:grid-cols-2 gap-x-4 gap-y-2.5 text-xs sm:text-sm">
+                <div>
+                  <dt class="text-[11px] uppercase tracking-wider font-semibold text-slate-400 dark:text-slate-500">Namba ya Simu</dt>
+                  <dd class="font-semibold text-slate-800 dark:text-slate-200 mt-0.5">
+                    ${member.simu && member.simu !== '-'
+                      ? `<a href="tel:${escapeHtml(member.simu.replace(/\s+/g, ''))}" class="hover:text-bronze-600 dark:hover:text-bronze-400 underline-offset-2 hover:underline">${escapeHtml(member.simu)}</a>`
+                      : '-'}
+                  </dd>
+                </div>
+
+                <div>
+                  <dt class="text-[11px] uppercase tracking-wider font-semibold text-slate-400 dark:text-slate-500">Mtaa / Kitongoji</dt>
+                  <dd class="font-semibold text-slate-800 dark:text-slate-200 mt-0.5">${escapeHtml(member.mtaa || '-')}</dd>
+                </div>
+
+                <div>
+                  <dt class="text-[11px] uppercase tracking-wider font-semibold text-slate-400 dark:text-slate-500">NIDA / Kura</dt>
+                  <dd class="font-medium text-slate-700 dark:text-slate-300 mt-0.5 break-all">${escapeHtml(member.nida || '-')}</dd>
+                </div>
+
+                <div>
+                  <dt class="text-[11px] uppercase tracking-wider font-semibold text-slate-400 dark:text-slate-500">Tarehe ya Kujiunga</dt>
+                  <dd class="font-medium text-slate-700 dark:text-slate-300 mt-0.5">${escapeHtml(member.tarehe || '-')}</dd>
+                </div>
+              </dl>
+            </div>
+
+            <!-- Additional Notes / Role -->
+            <div class="rounded-2xl bg-slate-50 dark:bg-navy-850/80 px-3.5 py-2.5 border border-slate-200/60 dark:border-slate-800">
+              <span class="block text-[10px] uppercase tracking-wider font-bold text-bronze-600 dark:text-bronze-400">
+                Maelezo ya Ziada
+              </span>
+              <p class="text-xs sm:text-sm text-slate-700 dark:text-slate-300 font-medium mt-0.5">
+                ${escapeHtml(member.maelezo || 'Hakuna maelezo ya ziada.')}
+              </p>
+            </div>
+          `;
+
+          fragment.appendChild(card);
+        });
+
+        resultsGrid.appendChild(fragment);
+      }
+
+      // Update active style on quick-filter chips
+      function syncChipStyles() {
+        const currentVal = searchInput.value.trim().toLowerCase();
+        quickChips.forEach((chip) => {
+          const target = (chip.getAttribute('data-quick') || '').toLowerCase();
+          const isSelected = currentVal === target;
+          if (isSelected) {
+            chip.className =
+              'quick-chip px-3 py-1.5 rounded-full text-xs font-bold bg-bronze-500 text-navy-950 shadow-sm transition active:scale-95';
+          } else {
+            chip.className =
+              'quick-chip px-3 py-1.5 rounded-full text-xs font-semibold bg-white/10 hover:bg-white/20 text-slate-200 border border-white/15 transition active:scale-95';
+          }
+        });
+      }
+
+      // Sync search query with URL parameter (?q=...) for easy sharing
+      function syncUrlQuery(val) {
+        try {
+          const url = new URL(window.location.href);
+          if (val.trim()) {
+            url.searchParams.set('q', val.trim());
+          } else {
+            url.searchParams.delete('q');
+          }
+          window.history.replaceState({}, '', url.toString());
+        } catch (_) {
+          // Ignore if history API is restricted in iframe
+        }
+      }
+
+      // CSV Parser supporting quoted fields and commas inside quotes
+      function parseCsvText(csvText) {
+        const rows = [];
+        let row = [];
+        let field = '';
+        let inQuotes = false;
+
+        const text = String(csvText || '').replace(/\r\n/g, '\n').replace(/\r/g, '\n');
+
+        for (let i = 0; i < text.length; i++) {
+          const ch = text[i];
+          const next = text[i + 1];
+
+          if (inQuotes) {
+            if (ch === '"' && next === '"') {
+              field += '"';
+              i++;
+            } else if (ch === '"') {
+              inQuotes = false;
+            } else {
+              field += ch;
+            }
+          } else {
+            if (ch === '"') {
+              inQuotes = true;
+            } else if (ch === ',') {
+              row.push(field.trim());
+              field = '';
+            } else if (ch === '\n') {
+              row.push(field.trim());
+              if (row.some((cell) => cell !== '')) {
+                rows.push(row);
+              }
+              row = [];
+              field = '';
+            } else {
+              field += ch;
+            }
+          }
+        }
+
+        if (field.length > 0 || row.length > 0) {
+          row.push(field.trim());
+          if (row.some((cell) => cell !== '')) {
+            rows.push(row);
+          }
+        }
+
+        if (rows.length === 0) return [];
+
+        // Detect and skip header row if first cell looks like a column header
+        const firstCell = (rows[0][0] || '').toLowerCase();
+        const secondCell = (rows[0][1] || '').toLowerCase();
+        const isHeader =
+          firstCell.includes('namba') ||
+          firstCell.includes('id') ||
+          firstCell.includes('code') ||
+          secondCell.includes('jina') ||
+          secondCell.includes('name');
+
+        const dataRows = isHeader ? rows.slice(1) : rows;
+
+        // Maps standard KIUMA columns:
+        // 0: Namba ya Uwanachama, 1: Jina Kamili, 2: Kiungo cha Picha, 3: Hakiki Picha (optional),
+        // 4: Simu, 5: Mtaa, 6: NIDA, 7: Tarehe ya Kujiunga, 8: Hali, 9: Maelezo ya Ziada
+        return dataRows
+          .map((cols) => {
+            const namba = cols[0] || '';
+            const jina = cols[1] || '';
+            // Prefer explicit image URL in col 2 or col 3
+            const rawImg = cols[2] || cols[3] || '';
+            const picha = /^https?:\/\//i.test(rawImg) ? rawImg : '';
+
+            // Handle both 8-column KIUMA sheet layout and 10-column full layout gracefully
+            let simu = cols[4] || '-';
+            let mtaa = cols[5] || '-';
+            let nida = cols[6] || '-';
+            let tarehe = '-';
+            let hali = 'Hai';
+            let maelezo = '-';
+
+            if (cols.length >= 10) {
+              simu = cols[4] || '-';
+              mtaa = cols[5] || '-';
+              nida = cols[6] || '-';
+              tarehe = cols[7] || '-';
+              hali = cols[8] || 'Hai';
+              maelezo = cols[9] || '-';
+            } else if (cols.length === 8) {
+              // Matches A:G + J layout where col 7 is Maelezo
+              simu = cols[4] || '-';
+              mtaa = cols[5] || '-';
+              nida = cols[6] || '-';
+              maelezo = cols[7] || '-';
+            } else {
+              tarehe = cols[7] || '-';
+              hali = cols[8] || 'Hai';
+              maelezo = cols.slice(9).join(', ') || cols[7] || '-';
+            }
+
+            return { namba, jina, picha, simu, mtaa, nida, tarehe, hali, maelezo };
+          })
+          .filter((m) => m.namba || m.jina);
+      }
+
+      // Event Listeners: Search & Chips
+      searchInput.addEventListener('input', () => {
+        activeQuickFilter = searchInput.value.trim();
+        syncChipStyles();
+        syncUrlQuery(searchInput.value);
+        renderMembers();
+      });
+
+      clearSearchBtn.addEventListener('click', () => {
+        searchInput.value = '';
+        activeQuickFilter = '';
+        syncChipStyles();
+        syncUrlQuery('');
+        renderMembers();
+        searchInput.focus();
+      });
+
+      resetEmptyBtn.addEventListener('click', () => {
+        searchInput.value = '';
+        activeQuickFilter = '';
+        syncChipStyles();
+        syncUrlQuery('');
+        renderMembers();
+      });
+
+      quickChips.forEach((chip) => {
+        chip.addEventListener('click', () => {
+          const val = chip.getAttribute('data-quick') || '';
+          searchInput.value = val;
+          activeQuickFilter = val;
+          syncChipStyles();
+          syncUrlQuery(val);
+          renderMembers();
+        });
+      });
+
+      // Copy shareable link using execCommand fallback safe in iframes
+      copyLinkBtn.addEventListener('click', () => {
+        const currentUrl = window.location.href;
+        let copied = false;
+        try {
+          const tempInput = document.createElement('input');
+          tempInput.value = currentUrl;
+          document.body.appendChild(tempInput);
+          tempInput.select();
+          copied = document.execCommand('copy');
+          document.body.removeChild(tempInput);
+        } catch (_) {
+          copied = false;
+        }
+        if (copied) {
+          showToast('Kiungo cha utafutaji kimenakiliwa kwenye clipboard.');
+        } else {
+          showToast('Kiungo: ' + currentUrl);
+        }
+      });
+
+      // Modal Controls
+      function openModal() {
+        importModal.classList.remove('hidden');
+        try {
+          const savedUrl = localStorage.getItem(STORAGE_KEY_URL);
+          if (savedUrl && !csvUrlInput.value) {
+            csvUrlInput.value = savedUrl;
+          }
+        } catch (_) {}
+      }
+
+      function closeModal() {
+        importModal.classList.add('hidden');
+      }
+
+      openImportBtn.addEventListener('click', openModal);
+      closeImportBtn.addEventListener('click', closeModal);
+      importModal.addEventListener('click', (e) => {
+        if (e.target === importModal) closeModal();
+      });
+
+      fillSampleCsvBtn.addEventListener('click', () => {
+        csvPasteTextarea.value = [
+          'Namba,Jina Kamili,Kiungo cha Picha,Simu,Mtaa,NIDA,Tarehe,Hali,Maelezo',
+          'Utulivu-0003,ABELLY LUHENDEDE,,0741 204 327,Mawemeru,-,2022-06-02,Hai,Kiongozi kamati ya maafa',
+          'Utulivu-0193,SALUM RAJAB,,0756 244 098,Geita,-,2024-03-18,Hai,Mwanachama hai',
+          'Utulivu-0205,ZAINABU BAKARI,,0764 510 339,Nyarugusu Kati,19951011-45102-02051-12,2024-08-05,Hai,Katibu msaidizi wa tawi'
+        ].join('\n');
+      });
+
+      applyPastedCsvBtn.addEventListener('click', () => {
+        const parsed = parseCsvText(csvPasteTextarea.value);
+        if (parsed.length === 0) {
+          showToast('Tafadhali bandika angalau mstari mmoja halali wa CSV.', 'error');
+          return;
+        }
+        members = parsed;
+        const label = `Data ya CSV iliyobandikwa (${parsed.length} wanachama)`;
+        dataSourceLabel.textContent = label;
+        persistMembers(members, label);
+        closeModal();
+        renderMembers();
+        showToast(`Imepakia wanachama ${parsed.length} kwa mafanikio.`);
+      });
+
+      fetchCsvUrlBtn.addEventListener('click', async () => {
+        const url = csvUrlInput.value.trim();
+        if (!url || !/^https?:\/\//i.test(url)) {
+          showToast('Weka kiungo sahihi cha CSV kinachoanza na https://', 'error');
+          return;
+        }
+
+        fetchCsvUrlBtn.disabled = true;
+        fetchCsvUrlBtn.textContent = 'Inavuta...';
+
+        try {
+          const response = await fetch(url);
+          if (!response.ok) {
+            throw new Error(`HTTP ${response.status}`);
+          }
+          const csvText = await response.text();
+          const parsed = parseCsvText(csvText);
+          if (parsed.length === 0) {
+            throw new Error('Hakuna mistari ya wanachama iliyopatikana kwenye CSV.');
+          }
+
+          members = parsed;
+          const label = `Google Sheets CSV (${parsed.length} wanachama)`;
+          dataSourceLabel.textContent = label;
+          persistMembers(members, label);
+          try {
+            localStorage.setItem(STORAGE_KEY_URL, url);
+          } catch (_) {}
+
+          closeModal();
+          renderMembers();
+          showToast(`Taarifa hai zimevutwa: wanachama ${parsed.length}.`);
+        } catch (err) {
+          showToast(
+            'Imeshindwa kuvuta CSV moja kwa moja (hakikisha imechapishwa "Publish to web" kama CSV). Unaweza kubandika CSV hapo chini.',
+            'error'
+          );
+        } finally {
+          fetchCsvUrlBtn.disabled = false;
+          fetchCsvUrlBtn.textContent = 'Vuta CSV';
+        }
+      });
+
+      restoreDefaultBtn.addEventListener('click', () => {
+        members = [...DEFAULT_MEMBERS];
+        const label = 'Rekodi za Awali za KIUMA (Utulivu Nguvu Moja)';
+        dataSourceLabel.textContent = label;
+        try {
+          localStorage.removeItem(STORAGE_KEY_MEMBERS);
+          localStorage.removeItem(STORAGE_KEY_SOURCE);
+        } catch (_) {}
+        closeModal();
+        renderMembers();
+        showToast('Imerejesha rekodi za awali za KIUMA.');
+      });
+
+      // Theme Toggle (Light / Dark)
+      function applyTheme(isDark) {
+        document.documentElement.classList.toggle('dark', isDark);
+        themeLabel.textContent = isDark ? 'Mwanga' : 'Giza';
+        try {
+          localStorage.setItem(STORAGE_KEY_THEME, isDark ? 'dark' : 'light');
+        } catch (_) {}
+      }
+
+      themeToggleBtn.addEventListener('click', () => {
+        const currentlyDark = document.documentElement.classList.contains('dark');
+        applyTheme(!currentlyDark);
+      });
+
+      // Initialize Theme & URL Query on Load
+      window.addEventListener('DOMContentLoaded', () => {
+        try {
+          const savedTheme = localStorage.getItem(STORAGE_KEY_THEME);
+          if (savedTheme === 'dark') {
+            applyTheme(true);
+          } else if (savedTheme === 'light') {
+            applyTheme(false);
+          }
+        } catch (_) {}
+
+        try {
+          const params = new URLSearchParams(window.location.search);
+          const initialQuery = params.get('q');
+          if (initialQuery) {
+            searchInput.value = initialQuery;
+            activeQuickFilter = initialQuery;
+          }
+        } catch (_) {}
+
+        syncChipStyles();
+        renderMembers();
+      });
+    })();
+  </script>
+</body>
+</html>
