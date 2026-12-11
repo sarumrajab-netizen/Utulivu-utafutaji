@@ -209,7 +209,7 @@
         <input
           type="text"
           id="searchInput"
-          placeholder="Mfano: Mussa Kulwa au Utulivu-0148"
+          placeholder="Mfano: Abdalla Juma au Utulivu-0001"
           autocomplete="off"
         />
         <button type="button" class="clear-btn" id="clearBtn">Futa</button>
@@ -226,7 +226,9 @@
   </div>
 
   <script>
-    const SHEET_CSV_URL = "https://docs.google.com/spreadsheets/d/14PK4v2KleMGR1i6qb-Rcr09d8yzBX1JhxmTJmQsYNMY/export?format=csv";
+    const SHEET_CSV_URL =
+      "https://docs.google.com/spreadsheets/d/14PK4v2KleMGR1i6qb-Rcr09d8yzBX1JhxmTJmQsYNMY/gviz/tq?tqx=out:csv&sheet=" +
+      encodeURIComponent("Orodha ya Wanachama");
 
     const DEFAULT_AVATAR =
       "data:image/svg+xml;utf8," +
@@ -308,6 +310,8 @@
           const street = (r[5] || "").trim();
           const nida = (r[6] || "").trim();
           const joinDate = (r[7] || "").trim();
+          const status = (r[8] || "").trim();
+          const notes = (r[9] || "").trim();
 
           return {
             memberNumber,
@@ -316,7 +320,9 @@
             phone,
             street,
             nida,
-            joinDate
+            joinDate,
+            status,
+            notes
           };
         })
         .filter((m) => {
@@ -324,9 +330,11 @@
           const nameLower = m.fullName.toLowerCase();
           return (
             Boolean(m.fullName) &&
+            !idLower.includes("namba ya uwanachama") &&
             !idLower.includes("namba ya uanachama") &&
             !nameLower.includes("jina kamili") &&
-            !nameLower.includes("daftari kuu")
+            !nameLower.includes("daftari kuu") &&
+            !nameLower.includes("orodha rasmi")
           );
         });
     }
@@ -386,18 +394,28 @@
                 </div>
 
                 <div class="field-item">
-                  <div class="field-label">Namba ya Kitambulisho (NIDA/Kura)</div>
-                  <div class="field-value">${escapeHTML(m.nida || "-")}</div>
-                </div>
-
-                <div class="field-item">
                   <div class="field-label">Mtaa / Kitongoji</div>
                   <div class="field-value">${escapeHTML(m.street || "-")}</div>
                 </div>
 
                 <div class="field-item">
+                  <div class="field-label">Namba ya Kitambulisho (NIDA/Kura)</div>
+                  <div class="field-value">${escapeHTML(m.nida || "-")}</div>
+                </div>
+
+                <div class="field-item">
                   <div class="field-label">Tarehe ya Kujiunga</div>
                   <div class="field-value">${escapeHTML(m.joinDate || "-")}</div>
+                </div>
+
+                <div class="field-item">
+                  <div class="field-label">Hali ya Uanachama</div>
+                  <div class="field-value">${escapeHTML(m.status || "-")}</div>
+                </div>
+
+                <div class="field-item">
+                  <div class="field-label">Maelezo ya Ziada</div>
+                  <div class="field-value">${escapeHTML(m.notes || "-")}</div>
                 </div>
               </div>
             </div>
@@ -418,8 +436,9 @@
           (m.memberNumber && m.memberNumber.toLowerCase().includes(query)) ||
           (m.fullName && m.fullName.toLowerCase().includes(query)) ||
           (m.phone && m.phone.toLowerCase().includes(query)) ||
+          (m.street && m.street.toLowerCase().includes(query)) ||
           (m.nida && m.nida.toLowerCase().includes(query)) ||
-          (m.street && m.street.toLowerCase().includes(query))
+          (m.notes && m.notes.toLowerCase().includes(query))
         );
       });
 
@@ -441,7 +460,7 @@
         resultsContainer.innerHTML = `
           <div class="result-card">
             <div class="empty-state">
-              Imeshindikana kuvuta data. Hakikisha Google Sheet imeruhusiwa (<em>Anyone with the link — Viewer</em>).
+              Imeshindikana kuvuta data. Hakikisha Google Sheet imeruhusiwa (<em>Anyone with the link — Viewer</em>) au imechapishwa (<em>Publish to web</em>).
             </div>
           </div>
         `;
