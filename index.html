@@ -304,14 +304,16 @@
           const memberNumber = (r[0] || "").trim();
           const fullName = (r[1] || "").trim();
           const photoUrl = normalizePhotoUrl(r[2] || "");
-          const street = (r[4] || "").trim();
-          const nida = (r[5] || "").trim();
-          const joinDate = (r[6] || "").trim();
+          const phone = (r[4] || "").trim();
+          const street = (r[5] || "").trim();
+          const nida = (r[6] || "").trim();
+          const joinDate = (r[7] || "").trim();
 
           return {
             memberNumber,
             fullName,
             photoUrl,
+            phone,
             street,
             nida,
             joinDate
@@ -321,10 +323,10 @@
           const idLower = m.memberNumber.toLowerCase();
           const nameLower = m.fullName.toLowerCase();
           return (
-            idLower.includes("utulivu") &&
             Boolean(m.fullName) &&
-            !nameLower.includes("mfumo wa utafutaji") &&
-            !nameLower.includes("jina kamili")
+            !idLower.includes("namba ya uanachama") &&
+            !nameLower.includes("jina kamili") &&
+            !nameLower.includes("daftari kuu")
           );
         });
     }
@@ -379,12 +381,17 @@
                 </div>
 
                 <div class="field-item">
-                  <div class="field-label">NIDA</div>
+                  <div class="field-label">Namba ya Simu</div>
+                  <div class="field-value">${escapeHTML(m.phone || "-")}</div>
+                </div>
+
+                <div class="field-item">
+                  <div class="field-label">Namba ya Kitambulisho (NIDA/Kura)</div>
                   <div class="field-value">${escapeHTML(m.nida || "-")}</div>
                 </div>
 
                 <div class="field-item">
-                  <div class="field-label">Mtaa</div>
+                  <div class="field-label">Mtaa / Kitongoji</div>
                   <div class="field-value">${escapeHTML(m.street || "-")}</div>
                 </div>
 
@@ -410,6 +417,7 @@
         return (
           (m.memberNumber && m.memberNumber.toLowerCase().includes(query)) ||
           (m.fullName && m.fullName.toLowerCase().includes(query)) ||
+          (m.phone && m.phone.toLowerCase().includes(query)) ||
           (m.nida && m.nida.toLowerCase().includes(query)) ||
           (m.street && m.street.toLowerCase().includes(query))
         );
