@@ -1,22 +1,20 @@
 
-
 <!DOCTYPE html>
 <html lang="sw">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Utafutaji wa Taarifa za Wanachama — Kikundi cha Utulivu (KIUMA)</title>
+  <title>Utafutaji wa Wanachama — Kikundi cha Utulivu (KIUMA)</title>
   <style>
     :root {
       --bg: #0f172a;
       --card: #1e293b;
-      --card-inner: #162032;
+      --inner: #162032;
       --border: #334155;
       --gold: #f59e0b;
-      --gold-soft: rgba(245, 158, 11, 0.14);
+      --gold-soft: rgba(245, 158, 11, 0.15);
       --text: #f8fafc;
       --muted: #94a3b8;
-      --accent: #38bdf8;
     }
 
     * {
@@ -31,200 +29,176 @@
       line-height: 1.45;
     }
 
-    .container {
-      max-width: 960px;
+    .wrap {
+      max-width: 900px;
       margin: 0 auto;
       padding: 16px;
     }
 
-    .header {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 18px;
-      margin-bottom: 16px;
-    }
-
-    .header h1 {
-      margin: 0 0 6px;
-      font-size: 1.25rem;
-      color: var(--gold);
-    }
-
-    .header p {
-      margin: 0;
-      color: var(--muted);
-      font-size: 0.92rem;
-    }
-
-    .stats {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 10px;
-      margin-bottom: 16px;
-    }
-
-    .stat-box {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 12px;
-      text-align: center;
-    }
-
-    .stat-num {
-      font-size: 1.35rem;
-      font-weight: 700;
-      color: var(--gold);
-    }
-
-    .stat-label {
-      font-size: 0.78rem;
-      color: var(--muted);
-      margin-top: 2px;
-    }
-
-    .search-wrap {
-      margin-bottom: 16px;
-    }
-
-    .search-input {
-      width: 100%;
-      padding: 14px 16px;
-      font-size: 1rem;
-      border-radius: 12px;
-      border: 2px solid var(--gold);
-      background: var(--card-inner);
-      color: var(--text);
-      outline: none;
-    }
-
-    .search-input::placeholder {
-      color: var(--muted);
-    }
-
-    .status-msg {
-      color: var(--muted);
-      font-size: 0.9rem;
-      margin-bottom: 14px;
-    }
-
-    .cards {
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: 14px;
-    }
-
-    @media (min-width: 680px) {
-      .cards {
-        grid-template-columns: repeat(2, 1fr);
-      }
-    }
-
-    .member-card {
+    .top {
       background: var(--card);
       border: 1px solid var(--border);
       border-radius: 14px;
       padding: 16px;
+      margin-bottom: 14px;
     }
 
-    .card-top {
-      display: flex;
-      align-items: center;
-      gap: 14px;
-      padding-bottom: 14px;
+    .top h1 {
+      margin: 0 0 4px;
+      font-size: 1.2rem;
+      color: var(--gold);
+    }
+
+    .top p {
+      margin: 0;
+      font-size: 0.9rem;
+      color: var(--muted);
+    }
+
+    .summary {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .sum-box {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px;
+      text-align: center;
+    }
+
+    .sum-num {
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: var(--gold);
+    }
+
+    .sum-lbl {
+      font-size: 0.76rem;
+      color: var(--muted);
+    }
+
+    .search {
+      width: 100%;
+      padding: 13px 15px;
+      font-size: 1rem;
+      border-radius: 12px;
+      border: 2px solid var(--gold);
+      background: var(--inner);
+      color: var(--text);
+      outline: none;
       margin-bottom: 12px;
+    }
+
+    .status {
+      font-size: 0.88rem;
+      color: var(--muted);
+      margin-bottom: 12px;
+    }
+
+    .list {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+    }
+
+    @media (min-width: 660px) {
+      .list {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 15px;
+    }
+
+    .card-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 10px;
+      padding-bottom: 10px;
+      margin-bottom: 10px;
       border-bottom: 1px solid var(--border);
     }
 
-    .avatar {
-      width: 72px;
-      height: 72px;
-      border-radius: 12px;
-      object-fit: cover;
-      border: 2px solid var(--gold);
-      background: var(--card-inner);
-      flex-shrink: 0;
-    }
-
-    .member-title h2 {
+    .name {
       margin: 0;
-      font-size: 1.12rem;
-      letter-spacing: 0.2px;
+      font-size: 1.08rem;
+      font-weight: 700;
     }
 
-    .member-code {
-      display: inline-block;
-      margin-top: 4px;
-      padding: 2px 8px;
-      border-radius: 999px;
+    .code {
       background: var(--gold-soft);
       color: var(--gold);
-      font-weight: 600;
-      font-size: 0.85rem;
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      white-space: nowrap;
     }
 
-    .fields {
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: 8px;
+    .row {
+      background: var(--inner);
+      border-radius: 9px;
+      padding: 9px 11px;
+      margin-bottom: 7px;
     }
 
-    .field {
-      background: var(--card-inner);
-      border: 1px solid rgba(148, 163, 184, 0.16);
-      border-radius: 10px;
-      padding: 10px 12px;
+    .row:last-child {
+      margin-bottom: 0;
     }
 
-    .field-label {
-      font-size: 0.76rem;
+    .lbl {
+      font-size: 0.74rem;
       color: var(--muted);
-      margin-bottom: 2px;
     }
 
-    .field-value {
-      font-size: 0.96rem;
+    .val {
+      font-size: 0.94rem;
       font-weight: 600;
-      color: var(--text);
       word-break: break-word;
     }
   </style>
 </head>
 <body>
-  <div class="container">
-    <div class="header">
+  <div class="wrap">
+    <div class="top">
       <h1>KIKUNDI CHA UTULIVU (KIUMA)</h1>
-      <p>Mfumo wa utafutaji wa taarifa za wanachama — andika Namba ya Uanachama (mfano: Utulivu-0001) au Jina Kamili.</p>
+      <p>Utafutaji wa taarifa muhimu za mwanachama — andika Namba (mfano Utulivu-0194) au Jina.</p>
     </div>
 
-    <div class="stats">
-      <div class="stat-box">
-        <div class="stat-num" id="totalCount">-</div>
-        <div class="stat-label">Jumla ya Wanachama</div>
+    <div class="summary">
+      <div class="sum-box">
+        <div class="sum-num" id="total">-</div>
+        <div class="sum-lbl">Jumla ya Wanachama</div>
       </div>
-      <div class="stat-box">
-        <div class="stat-num" id="activeCount">-</div>
-        <div class="stat-label">Wanachama Walio Hai</div>
+      <div class="sum-box">
+        <div class="sum-num" id="active">-</div>
+        <div class="sum-lbl">Walio Hai</div>
       </div>
-      <div class="stat-box">
-        <div class="stat-num" id="shownCount">-</div>
-        <div class="stat-label">Matokeo Yaliyopatikana</div>
+      <div class="sum-box">
+        <div class="sum-num" id="shown">-</div>
+        <div class="sum-lbl">Matokeo</div>
       </div>
     </div>
 
-    <div class="search-wrap">
-      <input
-        id="searchInput"
-        class="search-input"
-        type="search"
-        placeholder="Tafuta kwa Namba (mfano Utulivu-0194) au Jina Kamili..."
-        autocomplete="off"
-      />
-    </div>
+    <input
+      id="q"
+      class="search"
+      type="search"
+      placeholder="Andika Namba au Jina la mwanachama..."
+      autocomplete="off"
+    />
 
-    <div id="statusMsg" class="status-msg">Inapakua taarifa kutoka Google Sheet...</div>
-    <div id="cardsContainer" class="cards"></div>
+    <div id="status" class="status">Inavuta taarifa...</div>
+    <div id="cards" class="list"></div>
   </div>
 
   <script>
@@ -232,255 +206,163 @@
     const SHEET_NAME = "Utulivu wanachama";
     const CSV_URL = `https://docs.google.com/spreadsheets/d/${SHEET_ID}/gviz/tq?tqx=out:csv&sheet=${encodeURIComponent(SHEET_NAME)}&t=${Date.now()}`;
 
-    const FALLBACK_AVATAR = "data:image/svg+xml;utf8," + encodeURIComponent(`
-      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120">
-        <rect width="120" height="120" fill="#162032"/>
-        <circle cx="60" cy="44" r="22" fill="#475569"/>
-        <path d="M22 106c4-22 20-34 38-34s34 12 38 34" fill="#475569"/>
-      </svg>
-    `);
-
-    let allMembers = [];
+    let members = [];
 
     function parseCSV(text) {
       const rows = [];
       let row = [];
       let cell = "";
-      let inQuotes = false;
+      let quoted = false;
 
       for (let i = 0; i < text.length; i++) {
-        const ch = text[i];
-        const next = text[i + 1];
-
-        if (ch === '"') {
-          if (inQuotes && next === '"') {
+        const c = text[i];
+        const n = text[i + 1];
+        if (c === '"') {
+          if (quoted && n === '"') {
             cell += '"';
             i++;
           } else {
-            inQuotes = !inQuotes;
+            quoted = !quoted;
           }
-        } else if (ch === "," && !inQuotes) {
+        } else if (c === "," && !quoted) {
           row.push(cell.trim());
           cell = "";
-        } else if ((ch === "\n" || ch === "\r") && !inQuotes) {
-          if (ch === "\r" && next === "\n") i++;
+        } else if ((c === "\n" || c === "\r") && !quoted) {
+          if (c === "\r" && n === "\n") i++;
           row.push(cell.trim());
           if (row.some(v => v !== "")) rows.push(row);
           row = [];
           cell = "";
         } else {
-          cell += ch;
+          cell += c;
         }
       }
-      if (cell.length > 0 || row.length > 0) {
+      if (cell.length || row.length) {
         row.push(cell.trim());
         if (row.some(v => v !== "")) rows.push(row);
       }
       return rows;
     }
 
-    function normalizePhotoUrl(url) {
-      if (!url) return "";
-      const clean = url.trim();
-      if (!/^https?:\/\//i.test(clean)) return "";
-
-      const fileMatch = clean.match(/\/file\/d\/([a-zA-Z0-9_-]+)/);
-      if (fileMatch && fileMatch[1]) {
-        return `https://lh3.googleusercontent.com/d/${fileMatch[1]}`;
-      }
-
-      const idMatch = clean.match(/[?&]id=([a-zA-Z0-9_-]+)/);
-      if (idMatch && idMatch[1] && clean.includes("drive.google.com")) {
-        return `https://lh3.googleusercontent.com/d/${idMatch[1]}`;
-      }
-
-      return clean;
-    }
-
-    function findHeaderRowIndex(rows) {
-      for (let r = 0; r < rows.length; r++) {
-        const joined = rows[r].join(" ").toLowerCase();
-        if (joined.includes("namba ya uwanachama") && joined.includes("jina kamili")) {
-          return r;
+    function extractMembers(rows) {
+      let headerIdx = -1;
+      for (let i = 0; i < rows.length; i++) {
+        const line = rows[i].join(" ").toLowerCase();
+        if (line.includes("namba ya uwanachama") && line.includes("jina kamili")) {
+          headerIdx = i;
+          break;
         }
       }
-      return -1;
-    }
-
-    function mapColumns(headerRow) {
-      const idx = {
-        memberNo: -1,
-        name: -1,
-        photoUrl: -1,
-        phone: -1,
-        street: -1,
-        idNo: -1,
-        joinDate: -1,
-        status: -1,
-        notes: -1
-      };
-
-      headerRow.forEach((col, i) => {
-        const h = col.toLowerCase().trim();
-        if (h.includes("namba ya uwanachama") || h.includes("namba ya uanachama")) idx.memberNo = i;
-        else if (h.includes("jina kamili")) idx.name = i;
-        else if (h.includes("kiungo cha picha") || h.includes("picha")) {
-          if (idx.photoUrl === -1 && !h.includes("hakiki")) idx.photoUrl = i;
-        } else if (h.includes("namba ya simu") || h.includes("simu")) idx.phone = i;
-        else if (h.includes("mtaa") || h.includes("kitongoji")) idx.street = i;
-        else if (h.includes("nida") || h.includes("kitambulisho") || h.includes("kura")) idx.idNo = i;
-        else if (h.includes("tarehe ya kujiunga") || h.includes("tarehe")) idx.joinDate = i;
-        else if (h.includes("hali ya uanachama") || h.includes("hali")) idx.status = i;
-        else if (h.includes("maelezo")) idx.notes = i;
-      });
-
-      return idx;
-    }
-
-    function extractMembers(rows) {
-      const headerIdx = findHeaderRowIndex(rows);
       if (headerIdx === -1) return [];
 
-      const cols = mapColumns(rows[headerIdx]);
-      const members = [];
+      const h = rows[headerIdx].map(x => x.toLowerCase().trim());
+      const col = {
+        no: h.findIndex(x => x.includes("namba ya uwanachama") || x.includes("namba ya uanachama")),
+        name: h.findIndex(x => x.includes("jina kamili")),
+        phone: h.findIndex(x => x.includes("namba ya simu") || x.includes("simu")),
+        street: h.findIndex(x => x.includes("mtaa") || x.includes("kitongoji")),
+        idNo: h.findIndex(x => x.includes("nida") || x.includes("kitambulisho") || x.includes("kura")),
+        status: h.findIndex(x => x.includes("hali ya uanachama") || x.includes("hali")),
+        notes: h.findIndex(x => x.includes("maelezo"))
+      };
 
+      const out = [];
       for (let r = headerIdx + 1; r < rows.length; r++) {
         const row = rows[r];
-        const memberNo = cols.memberNo >= 0 ? (row[cols.memberNo] || "").trim() : "";
-        const name = cols.name >= 0 ? (row[cols.name] || "").trim() : "";
+        const no = col.no >= 0 ? (row[col.no] || "").trim() : "";
+        const name = col.name >= 0 ? (row[col.name] || "").trim() : "";
+        if (!name && !no) continue;
+        if (/^\d+$/.test(name) && !no) continue;
 
-        if (!name && !memberNo) continue;
-        if (/^\d+$/.test(name) && !memberNo) continue;
-        if (/^utulivu-\d+$/i.test(name) && !memberNo) continue;
-
-        members.push({
-          memberNo: memberNo || "-",
+        out.push({
+          no: no || "-",
           name: name || "-",
-          photoUrl: cols.photoUrl >= 0 ? (row[cols.photoUrl] || "").trim() : "",
-          phone: cols.phone >= 0 ? (row[cols.phone] || "").trim() : "",
-          street: cols.street >= 0 ? (row[cols.street] || "").trim() : "",
-          idNo: cols.idNo >= 0 ? (row[cols.idNo] || "").trim() : "",
-          joinDate: cols.joinDate >= 0 ? (row[cols.joinDate] || "").trim() : "",
-          status: cols.status >= 0 ? (row[cols.status] || "").trim() : "",
-          notes: cols.notes >= 0 ? (row[cols.notes] || "").trim() : ""
+          phone: col.phone >= 0 ? (row[col.phone] || "").trim() : "",
+          street: col.street >= 0 ? (row[col.street] || "").trim() : "",
+          idNo: col.idNo >= 0 ? (row[col.idNo] || "").trim() : "",
+          status: col.status >= 0 ? (row[col.status] || "").trim() : "",
+          notes: col.notes >= 0 ? (row[col.notes] || "").trim() : ""
         });
       }
-
-      return members;
+      return out;
     }
 
-    function renderCards(list) {
-      const container = document.getElementById("cardsContainer");
-      const statusMsg = document.getElementById("statusMsg");
-      const shownCount = document.getElementById("shownCount");
+    function render(list) {
+      const cards = document.getElementById("cards");
+      const status = document.getElementById("status");
+      document.getElementById("shown").textContent = String(list.length);
 
-      shownCount.textContent = String(list.length);
-
-      if (list.length === 0) {
-        statusMsg.textContent = "Hakuna mwanachama aliyepatikana kwa utafutaji huo.";
-        container.innerHTML = "";
+      if (!list.length) {
+        status.textContent = "Hakuna matokeo yaliyopatikana.";
+        cards.innerHTML = "";
         return;
       }
 
-      statusMsg.textContent = `Unaona wanachama ${list.length} kati ya ${allMembers.length}.`;
-
-      container.innerHTML = list.map(m => {
-        const photoSrc = normalizePhotoUrl(m.photoUrl) || FALLBACK_AVATAR;
-        return `
-          <article class="member-card">
-            <div class="card-top">
-              <img
-                class="avatar"
-                src="${photoSrc}"
-                alt="${m.name}"
-                onerror="this.onerror=null;this.src='${FALLBACK_AVATAR}';"
-              />
-              <div class="member-title">
-                <h2>${m.name}</h2>
-                <span class="member-code">${m.memberNo}</span>
-              </div>
-            </div>
-
-            <div class="fields">
-              <div class="field">
-                <div class="field-label">Namba ya Uanachama</div>
-                <div class="field-value">${m.memberNo || "-"}</div>
-              </div>
-              <div class="field">
-                <div class="field-label">Jina Kamili</div>
-                <div class="field-value">${m.name || "-"}</div>
-              </div>
-              <div class="field">
-                <div class="field-label">Namba ya Simu</div>
-                <div class="field-value">${m.phone || "-"}</div>
-              </div>
-              <div class="field">
-                <div class="field-label">Mtaa / Kitongoji</div>
-                <div class="field-value">${m.street || "-"}</div>
-              </div>
-              <div class="field">
-                <div class="field-label">Namba ya Kitambulisho (NIDA/Kura)</div>
-                <div class="field-value">${m.idNo || "-"}</div>
-              </div>
-              <div class="field">
-                <div class="field-label">Tarehe ya Kujiunga</div>
-                <div class="field-value">${m.joinDate || "-"}</div>
-              </div>
-              <div class="field">
-                <div class="field-label">Hali ya Uanachama</div>
-                <div class="field-value">${m.status || "-"}</div>
-              </div>
-              <div class="field">
-                <div class="field-label">Maelezo ya Ziada</div>
-                <div class="field-value">${m.notes || "-"}</div>
-              </div>
-            </div>
-          </article>
-        `;
-      }).join("");
+      status.textContent = `Matokeo: ${list.length} kati ya ${members.length}`;
+      cards.innerHTML = list.map(m => `
+        <article class="card">
+          <div class="card-head">
+            <h2 class="name">${m.name}</h2>
+            <span class="code">${m.no}</span>
+          </div>
+          <div class="row">
+            <div class="lbl">Namba ya Simu</div>
+            <div class="val">${m.phone || "-"}</div>
+          </div>
+          <div class="row">
+            <div class="lbl">Mtaa / Kitongoji</div>
+            <div class="val">${m.street || "-"}</div>
+          </div>
+          <div class="row">
+            <div class="lbl">Namba ya Kitambulisho (NIDA/Kura)</div>
+            <div class="val">${m.idNo || "-"}</div>
+          </div>
+          <div class="row">
+            <div class="lbl">Hali ya Uanachama</div>
+            <div class="val">${m.status || "-"}</div>
+          </div>
+          <div class="row">
+            <div class="lbl">Maelezo ya Ziada</div>
+            <div class="val">${m.notes || "-"}</div>
+          </div>
+        </article>
+      `).join("");
     }
 
-    function applyFilter() {
-      const q = document.getElementById("searchInput").value.trim().toLowerCase();
-      if (!q) {
-        renderCards(allMembers);
-        return;
-      }
+    function filterList() {
+      const q = document.getElementById("q").value.trim().toLowerCase();
+      if (!q) return render(members);
 
-      const filtered = allMembers.filter(m =>
+      render(members.filter(m =>
         m.name.toLowerCase().includes(q) ||
-        m.memberNo.toLowerCase().includes(q) ||
+        m.no.toLowerCase().includes(q) ||
         m.phone.toLowerCase().includes(q) ||
         m.street.toLowerCase().includes(q) ||
         m.idNo.toLowerCase().includes(q) ||
-        m.status.toLowerCase().includes(q) ||
         m.notes.toLowerCase().includes(q)
-      );
-
-      renderCards(filtered);
+      ));
     }
 
-    async function loadMembers() {
-      const statusMsg = document.getElementById("statusMsg");
+    async function init() {
+      const status = document.getElementById("status");
       try {
         const res = await fetch(CSV_URL, { cache: "no-store" });
-        if (!res.ok) throw new Error("Imeshindwa kusoma Google Sheet.");
-        const csvText = await res.text();
-        const rows = parseCSV(csvText);
-        allMembers = extractMembers(rows);
+        if (!res.ok) throw new Error();
+        const csv = await res.text();
+        members = extractMembers(parseCSV(csv));
 
-        const activeTotal = allMembers.filter(m => m.status.toLowerCase().includes("hai")).length;
-        document.getElementById("totalCount").textContent = String(allMembers.length);
-        document.getElementById("activeCount").textContent = String(activeTotal);
-
-        renderCards(allMembers);
-      } catch (err) {
-        statusMsg.textContent = "Hitilafu wakati wa kuvuta taarifa: hakikisha Google Sheet imeruhusu 'Anyone with the link can view'.";
+        document.getElementById("total").textContent = String(members.length);
+        document.getElementById("active").textContent = String(
+          members.filter(m => m.status.toLowerCase().includes("hai")).length
+        );
+        render(members);
+      } catch {
+        status.textContent = "Imeshindwa kuvuta taarifa kutoka Google Sheet.";
       }
     }
 
-    document.getElementById("searchInput").addEventListener("input", applyFilter);
-    loadMembers();
+    document.getElementById("q").addEventListener("input", filterList);
+    init();
   </script>
 </body>
 </html>
