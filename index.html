@@ -209,7 +209,7 @@
         <input
           type="text"
           id="searchInput"
-          placeholder="Mfano: Abdalla Juma au Utulivu-0001"
+          placeholder="Mfano: Salum Ramadhan au Utulivu-0194"
           autocomplete="off"
         />
         <button type="button" class="clear-btn" id="clearBtn">Futa</button>
@@ -228,7 +228,7 @@
   <script>
     const SHEET_CSV_URL =
       "https://docs.google.com/spreadsheets/d/14PK4v2KleMGR1i6qb-Rcr09d8yzBX1JhxmTJmQsYNMY/gviz/tq?tqx=out:csv&sheet=" +
-      encodeURIComponent("Orodha ya Wanachama");
+      encodeURIComponent("Utulivu wanachama");
 
     const DEFAULT_AVATAR =
       "data:image/svg+xml;utf8," +
@@ -293,8 +293,15 @@
     function normalizePhotoUrl(url) {
       const raw = (url || "").trim();
       if (!raw) return "";
-      const driveMatch = raw.match(/\/d\/([a-zA-Z0-9_-]+)/) || raw.match(/[?&]id=([a-zA-Z0-9_-]+)/);
-      if (raw.includes("drive.google.com") && driveMatch && driveMatch[1]) {
+      const driveMatch =
+        raw.match(/\/d\/([a-zA-Z0-9_-]+)/) ||
+        raw.match(/[?&]id=([a-zA-Z0-9_-]+)/) ||
+        raw.match(/open\?id=([a-zA-Z0-9_-]+)/);
+      if (
+        (raw.includes("drive.google.com") || raw.includes("docs.google.com") || raw.includes("googleusercontent.com")) &&
+        driveMatch &&
+        driveMatch[1]
+      ) {
         return `https://lh3.googleusercontent.com/d/${driveMatch[1]}`;
       }
       return raw;
@@ -333,8 +340,10 @@
             !idLower.includes("namba ya uwanachama") &&
             !idLower.includes("namba ya uanachama") &&
             !nameLower.includes("jina kamili") &&
-            !nameLower.includes("daftari kuu") &&
-            !nameLower.includes("orodha rasmi")
+            !nameLower.includes("kikundi cha utulivu") &&
+            !nameLower.includes("maelekezo:") &&
+            !nameLower.includes("orodha ya matokeo") &&
+            !nameLower.includes("jumla ya wanachama")
           );
         });
     }
@@ -460,7 +469,7 @@
         resultsContainer.innerHTML = `
           <div class="result-card">
             <div class="empty-state">
-              Imeshindikana kuvuta data. Hakikisha Google Sheet imeruhusiwa (<em>Anyone with the link — Viewer</em>) au imechapishwa (<em>Publish to web</em>).
+              Imeshindikana kuvuta data. Hakikisha Google Sheet imeruhusiwa (<em>Anyone with the link — Viewer</em>).
             </div>
           </div>
         `;
