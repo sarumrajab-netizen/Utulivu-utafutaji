@@ -288,12 +288,22 @@
       return rows;
     }
 
+    function normalizePhotoUrl(url) {
+      const raw = (url || "").trim();
+      if (!raw) return "";
+      const driveMatch = raw.match(/\/d\/([a-zA-Z0-9_-]+)/) || raw.match(/[?&]id=([a-zA-Z0-9_-]+)/);
+      if (raw.includes("drive.google.com") && driveMatch && driveMatch[1]) {
+        return `https://lh3.googleusercontent.com/d/${driveMatch[1]}`;
+      }
+      return raw;
+    }
+
     function mapRowsToMembers(rows) {
       return rows
         .map((r) => {
           const memberNumber = (r[0] || "").trim();
           const fullName = (r[1] || "").trim();
-          const photoUrl = (r[2] || "").trim();
+          const photoUrl = normalizePhotoUrl(r[2] || "");
           const street = (r[4] || "").trim();
           const nida = (r[5] || "").trim();
           const joinDate = (r[6] || "").trim();
@@ -309,10 +319,12 @@
         })
         .filter((m) => {
           const idLower = m.memberNumber.toLowerCase();
+          const nameLower = m.fullName.toLowerCase();
           return (
-            (m.memberNumber || m.fullName) &&
-            !idLower.includes("namba ya uanachama") &&
-            !idLower.includes("daftar")
+            idLower.includes("utulivu") &&
+            Boolean(m.fullName) &&
+            !nameLower.includes("mfumo wa utafutaji") &&
+            !nameLower.includes("jina kamili")
           );
         });
     }
@@ -408,7 +420,8 @@
 
     async function loadMembers() {
       try {
-        const res = await fetch(SHEET_CSV_URL);
+        const cacheBustUrl = `${SHEET_CSV_URL}&t=${Date.now()}`;
+        const res = await fetch(cacheBustUrl);
         if (!res.ok) throw new Error("Imeshindikana kusoma Sheet");
         const csvText = await res.text();
         const parsed = parseCSV(csvText);
