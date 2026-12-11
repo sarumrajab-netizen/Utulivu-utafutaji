@@ -17,9 +17,7 @@
       --muted: #94a3b8;
     }
 
-    * {
-      box-sizing: border-box;
-    }
+    * { box-sizing: border-box; }
 
     body {
       margin: 0;
@@ -106,9 +104,7 @@
     }
 
     @media (min-width: 660px) {
-      .list {
-        grid-template-columns: repeat(2, 1fr);
-      }
+      .list { grid-template-columns: repeat(2, 1fr); }
     }
 
     .card {
@@ -151,9 +147,7 @@
       margin-bottom: 7px;
     }
 
-    .row:last-child {
-      margin-bottom: 0;
-    }
+    .row:last-child { margin-bottom: 0; }
 
     .lbl {
       font-size: 0.74rem;
@@ -244,47 +238,61 @@
       return rows;
     }
 
+    function cleanCell(v) {
+      return (v || "").replace(/\s+/g, " ").trim();
+    }
+
     function extractMembers(rows) {
       let headerIdx = -1;
       for (let i = 0; i < rows.length; i++) {
         const line = rows[i].join(" ").toLowerCase();
-        if (line.includes("namba ya uwanachama") && line.includes("jina kamili")) {
+        if (line.includes("jina kamili") || line.includes("namba ya uwanachama") || line.includes("namba ya uanachama")) {
           headerIdx = i;
           break;
         }
       }
       if (headerIdx === -1) return [];
 
-      const h = rows[headerIdx].map(x => x.toLowerCase().trim());
-      const col = {
-        no: h.findIndex(x => x.includes("namba ya uwanachama") || x.includes("namba ya uanachama")),
-        name: h.findIndex(x => x.includes("jina kamili")),
-        phone: h.findIndex(x => x.includes("namba ya simu") || x.includes("simu")),
-        street: h.findIndex(x => x.includes("mtaa") || x.includes("kitongoji")),
-        idNo: h.findIndex(x => x.includes("nida") || x.includes("kitambulisho") || x.includes("kura")),
-        status: h.findIndex(x => x.includes("hali ya uanachama") || x.includes("hali")),
-        notes: h.findIndex(x => x.includes("maelezo"))
-      };
+      const h = rows[headerIdx].map(x => cleanCell(x).toLowerCase());
+
+      let noCol = h.findIndex(x => x.includes("namba ya uwanachama") || x.includes("namba ya uanachama"));
+      let nameCol = h.findIndex(x => x.includes("jina kamili"));
+      let phoneCol = h.findIndex(x => x.includes("namba ya simu") || x.includes("simu"));
+      let streetCol = h.findIndex(x => x.includes("mtaa") || x.includes("kitongoji"));
+      let idCol = h.findIndex(x => x.includes("nida") || x.includes("kitambulisho") || x.includes("kura"));
+      let statusCol = h.findIndex(x => x.includes("hali ya uanachama") || x.includes("hali"));
+      let notesCol = h.findIndex(x => x.includes("maelezo"));
 
       const out = [];
       for (let r = headerIdx + 1; r < rows.length; r++) {
         const row = rows[r];
-        const no = col.no >= 0 ? (row[col.no] || "").trim() : "";
-        const name = col.name >= 0 ? (row[col.name] || "").trim() : "";
+        const no = noCol >= 0 ? cleanCell(row[noCol]) : "";
+        const name = nameCol >= 0 ? cleanCell(row[nameCol]) : "";
+
+        // Chuja mistari ya muhtasari au tupu
         if (!name && !no) continue;
         if (/^\d+$/.test(name) && !no) continue;
+        if (/^(jumla|walio hai|matokeo|maelekezo|orodha)/i.test(name)) continue;
+
+        // Kama jina linaonekana kama namba tupu (mfano "233") na hakuna namba ya Utulivu-, ruka
+        if (/^\d+$/.test(name) && !/^utulivu-/i.test(no)) continue;
 
         out.push({
           no: no || "-",
           name: name || "-",
-          phone: col.phone >= 0 ? (row[col.phone] || "").trim() : "",
-          street: col.street >= 0 ? (row[col.street] || "").trim() : "",
-          idNo: col.idNo >= 0 ? (row[col.idNo] || "").trim() : "",
-          status: col.status >= 0 ? (row[col.status] || "").trim() : "",
-          notes: col.notes >= 0 ? (row[col.notes] || "").trim() : ""
+          phone: phoneCol >= 0 ? cleanCell(row[phoneCol]) : "",
+          street: streetCol >= 0 ? cleanCell(row[streetCol]) : "",
+          idNo: idCol >= 0 ? cleanCell(row[idCol]) : "",
+          status: statusCol >= 0 ? cleanCell(row[statusCol]) : "",
+          notes: notesCol >= 0 ? cleanCell(row[notesCol]) : ""
         });
       }
       return out;
+    }
+
+    function isActiveMember(statusText) {
+      const s = cleanCell(statusText).toLowerCase();
+      return s.includes("hai") && !s.includes("sio hai") && !s.includes("amefariki");
     }
 
     function render(list) {
@@ -339,6 +347,7 @@
         m.phone.toLowerCase().includes(q) ||
         m.street.toLowerCase().includes(q) ||
         m.idNo.toLowerCase().includes(q) ||
+        m.status.toLowerCase().includes(q) ||
         m.notes.toLowerCase().includes(q)
       ));
     }
@@ -353,7 +362,7 @@
 
         document.getElementById("total").textContent = String(members.length);
         document.getElementById("active").textContent = String(
-          members.filter(m => m.status.toLowerCase().includes("hai")).length
+          members.filter(m => isActiveMember(m.status)).length
         );
         render(members);
       } catch {
