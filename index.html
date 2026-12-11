@@ -142,18 +142,18 @@
   <div class="wrap">
     <div class="top">
       <h1>KIKUNDI CHA UTULIVU (KIUMA)</h1>
-      <p>Andika Jina au Namba ya Uanachama kutafuta taarifa za mwanachama.</p>
+      <p>Andika Namba husika (mfano 194 au Utulivu-0194) au Jina la mwanachama.</p>
     </div>
 
     <input
       id="q"
       class="search"
       type="search"
-      placeholder="Mfano: SALUM RAMADHAN au Utulivu-0194..."
+      placeholder="Mfano: 194, Utulivu-0194, au SALUM RAMADHAN..."
       autocomplete="off"
     />
 
-    <div id="status" class="status">Andika jina au namba ya mwanachama kuanza kutafuta.</div>
+    <div id="status" class="status">Andika namba husika au jina la mwanachama.</div>
     <div id="result"></div>
   </div>
 
@@ -226,7 +226,7 @@
       let headerIdx = -1;
       for (let i = 0; i < rows.length; i++) {
         const line = rows[i].join(" ").toLowerCase();
-        if (line.includes("jina kamili") || line.includes("namba ya uwanachama") || line.includes("namba ya uanachama")) {
+        if (line.includes("jina kamili") && (line.includes("namba ya uwanachama") || line.includes("namba ya uanachama"))) {
           headerIdx = i;
           break;
         }
@@ -267,27 +267,43 @@
       return list;
     }
 
+    function memberNumberOnly(codeText) {
+      const m = clean(codeText).match(/(\d+)$/);
+      return m ? String(Number(m[1])) : "";
+    }
+
     function renderSearch() {
-      const q = document.getElementById("q").value.trim().toLowerCase();
+      const raw = document.getElementById("q").value.trim();
+      const q = raw.toLowerCase();
       const status = document.getElementById("status");
       const result = document.getElementById("result");
 
       if (!q) {
-        status.textContent = "Andika jina au namba ya mwanachama kuanza kutafuta.";
+        status.textContent = "Andika namba husika au jina la mwanachama.";
         result.innerHTML = "";
         return;
       }
 
-      const matches = members.filter(m =>
-        m.name.toLowerCase().includes(q) ||
-        m.no.toLowerCase().includes(q) ||
-        m.phone.toLowerCase().includes(q) ||
-        m.street.toLowerCase().includes(q) ||
-        m.idNo.toLowerCase().includes(q)
-      );
+      if (q.length < 3 && !/^\d+$/.test(q)) {
+        status.textContent = "Endelea kuandika jina au namba husika (mfano 194 au Salum)...";
+        result.innerHTML = "";
+        return;
+      }
+
+      let matches = [];
+      if (/^\d+$/.test(q)) {
+        const targetNum = String(Number(q));
+        matches = members.filter(m => memberNumberOnly(m.no) === targetNum);
+      } else {
+        matches = members.filter(m =>
+          m.no.toLowerCase() === q ||
+          m.no.toLowerCase().includes(q) ||
+          m.name.toLowerCase().includes(q)
+        );
+      }
 
       if (!matches.length) {
-        status.textContent = "Hakuna mwanachama aliyepatikana.";
+        status.textContent = "Hakuna mwanachama mwenye namba au jina hilo.";
         result.innerHTML = "";
         return;
       }
@@ -341,7 +357,7 @@
         if (!res.ok) throw new Error();
         const csv = await res.text();
         members = extractMembers(parseCSV(csv));
-        status.textContent = "Tayari. Andika jina au namba ya mwanachama.";
+        status.textContent = "Tayari. Andika namba husika au jina la mwanachama.";
       } catch {
         status.textContent = "Imeshindwa kuvuta taarifa kutoka Google Sheet.";
       }
