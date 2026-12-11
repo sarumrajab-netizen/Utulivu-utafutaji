@@ -4,7 +4,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Utafutaji wa Wanachama — Kikundi cha Utulivu (KIUMA)</title>
+  <title>Utafutaji wa Mwanachama — Kikundi cha Utulivu (KIUMA)</title>
   <style>
     :root {
       --bg: #0f172a;
@@ -28,9 +28,9 @@
     }
 
     .wrap {
-      max-width: 900px;
+      max-width: 540px;
       margin: 0 auto;
-      padding: 16px;
+      padding: 18px 16px 40px;
     }
 
     .top {
@@ -39,49 +39,24 @@
       border-radius: 14px;
       padding: 16px;
       margin-bottom: 14px;
+      text-align: center;
     }
 
     .top h1 {
       margin: 0 0 4px;
-      font-size: 1.2rem;
+      font-size: 1.18rem;
       color: var(--gold);
     }
 
     .top p {
       margin: 0;
-      font-size: 0.9rem;
-      color: var(--muted);
-    }
-
-    .summary {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 10px;
-      margin-bottom: 14px;
-    }
-
-    .sum-box {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 10px;
-      text-align: center;
-    }
-
-    .sum-num {
-      font-size: 1.25rem;
-      font-weight: 700;
-      color: var(--gold);
-    }
-
-    .sum-lbl {
-      font-size: 0.76rem;
+      font-size: 0.88rem;
       color: var(--muted);
     }
 
     .search {
       width: 100%;
-      padding: 13px 15px;
+      padding: 14px 16px;
       font-size: 1rem;
       border-radius: 12px;
       border: 2px solid var(--gold);
@@ -95,67 +70,69 @@
       font-size: 0.88rem;
       color: var(--muted);
       margin-bottom: 12px;
+      min-height: 20px;
     }
 
-    .list {
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: 12px;
-    }
-
-    @media (min-width: 660px) {
-      .list { grid-template-columns: repeat(2, 1fr); }
-    }
-
-    .card {
+    .profile-card {
       background: var(--card);
       border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 15px;
+      border-radius: 16px;
+      padding: 16px;
+      margin-bottom: 14px;
     }
 
-    .card-head {
+    .profile-top {
       display: flex;
-      justify-content: space-between;
-      align-items: flex-start;
-      gap: 10px;
-      padding-bottom: 10px;
-      margin-bottom: 10px;
+      align-items: center;
+      gap: 14px;
+      padding-bottom: 14px;
+      margin-bottom: 12px;
       border-bottom: 1px solid var(--border);
+    }
+
+    .photo {
+      width: 82px;
+      height: 82px;
+      border-radius: 14px;
+      object-fit: cover;
+      border: 2px solid var(--gold);
+      background: var(--inner);
+      flex-shrink: 0;
     }
 
     .name {
       margin: 0;
-      font-size: 1.08rem;
+      font-size: 1.12rem;
       font-weight: 700;
     }
 
     .code {
+      display: inline-block;
+      margin-top: 5px;
+      padding: 3px 10px;
+      border-radius: 999px;
       background: var(--gold-soft);
       color: var(--gold);
-      padding: 3px 9px;
-      border-radius: 999px;
       font-size: 0.82rem;
       font-weight: 700;
-      white-space: nowrap;
     }
 
-    .row {
+    .item {
       background: var(--inner);
-      border-radius: 9px;
-      padding: 9px 11px;
-      margin-bottom: 7px;
+      border-radius: 10px;
+      padding: 10px 12px;
+      margin-bottom: 8px;
     }
 
-    .row:last-child { margin-bottom: 0; }
+    .item:last-child { margin-bottom: 0; }
 
-    .lbl {
-      font-size: 0.74rem;
+    .label {
+      font-size: 0.75rem;
       color: var(--muted);
     }
 
-    .val {
-      font-size: 0.94rem;
+    .value {
+      font-size: 0.96rem;
       font-weight: 600;
       word-break: break-word;
     }
@@ -165,40 +142,33 @@
   <div class="wrap">
     <div class="top">
       <h1>KIKUNDI CHA UTULIVU (KIUMA)</h1>
-      <p>Utafutaji wa taarifa muhimu za mwanachama — andika Namba (mfano Utulivu-0194) au Jina.</p>
-    </div>
-
-    <div class="summary">
-      <div class="sum-box">
-        <div class="sum-num" id="total">-</div>
-        <div class="sum-lbl">Jumla ya Wanachama</div>
-      </div>
-      <div class="sum-box">
-        <div class="sum-num" id="active">-</div>
-        <div class="sum-lbl">Walio Hai</div>
-      </div>
-      <div class="sum-box">
-        <div class="sum-num" id="shown">-</div>
-        <div class="sum-lbl">Matokeo</div>
-      </div>
+      <p>Andika Jina au Namba ya Uanachama kutafuta taarifa za mwanachama.</p>
     </div>
 
     <input
       id="q"
       class="search"
       type="search"
-      placeholder="Andika Namba au Jina la mwanachama..."
+      placeholder="Mfano: SALUM RAMADHAN au Utulivu-0194..."
       autocomplete="off"
     />
 
-    <div id="status" class="status">Inavuta taarifa...</div>
-    <div id="cards" class="list"></div>
+    <div id="status" class="status">Andika jina au namba ya mwanachama kuanza kutafuta.</div>
+    <div id="result"></div>
   </div>
 
   <script>
     const SHEET_ID = "14PK4v2KleMGR1i6qb-Rcr09d8yzBX1JhxmTJmQsYNMY";
     const SHEET_NAME = "Utulivu wanachama";
     const CSV_URL = `https://docs.google.com/spreadsheets/d/${SHEET_ID}/gviz/tq?tqx=out:csv&sheet=${encodeURIComponent(SHEET_NAME)}&t=${Date.now()}`;
+
+    const FALLBACK_PHOTO = "data:image/svg+xml;utf8," + encodeURIComponent(`
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120">
+        <rect width="120" height="120" fill="#162032"/>
+        <circle cx="60" cy="44" r="22" fill="#475569"/>
+        <path d="M22 106c4-22 20-34 38-34s34 12 38 34" fill="#475569"/>
+      </svg>
+    `);
 
     let members = [];
 
@@ -238,8 +208,18 @@
       return rows;
     }
 
-    function cleanCell(v) {
+    function clean(v) {
       return (v || "").replace(/\s+/g, " ").trim();
+    }
+
+    function normalizePhoto(url) {
+      const u = clean(url);
+      if (!/^https?:\/\//i.test(u)) return "";
+      const fileMatch = u.match(/\/file\/d\/([a-zA-Z0-9_-]+)/);
+      if (fileMatch && fileMatch[1]) return `https://lh3.googleusercontent.com/d/${fileMatch[1]}`;
+      const idMatch = u.match(/[?&]id=([a-zA-Z0-9_-]+)/);
+      if (idMatch && idMatch[1] && u.includes("drive.google.com")) return `https://lh3.googleusercontent.com/d/${idMatch[1]}`;
+      return u;
     }
 
     function extractMembers(rows) {
@@ -253,125 +233,122 @@
       }
       if (headerIdx === -1) return [];
 
-      const h = rows[headerIdx].map(x => cleanCell(x).toLowerCase());
+      const h = rows[headerIdx].map(x => clean(x).toLowerCase());
+      const noCol = h.findIndex(x => x.includes("namba ya uwanachama") || x.includes("namba ya uanachama"));
+      const nameCol = h.findIndex(x => x.includes("jina kamili"));
+      const photoCol = h.findIndex(x => (x.includes("kiungo cha picha") || x.includes("picha")) && !x.includes("hakiki"));
+      const phoneCol = h.findIndex(x => x.includes("namba ya simu") || x.includes("simu"));
+      const streetCol = h.findIndex(x => x.includes("mtaa") || x.includes("kitongoji"));
+      const idCol = h.findIndex(x => x.includes("nida") || x.includes("kitambulisho") || x.includes("kura"));
+      const statusCol = h.findIndex(x => x.includes("hali ya uanachama") || x.includes("hali"));
+      const notesCol = h.findIndex(x => x.includes("maelezo"));
 
-      let noCol = h.findIndex(x => x.includes("namba ya uwanachama") || x.includes("namba ya uanachama"));
-      let nameCol = h.findIndex(x => x.includes("jina kamili"));
-      let phoneCol = h.findIndex(x => x.includes("namba ya simu") || x.includes("simu"));
-      let streetCol = h.findIndex(x => x.includes("mtaa") || x.includes("kitongoji"));
-      let idCol = h.findIndex(x => x.includes("nida") || x.includes("kitambulisho") || x.includes("kura"));
-      let statusCol = h.findIndex(x => x.includes("hali ya uanachama") || x.includes("hali"));
-      let notesCol = h.findIndex(x => x.includes("maelezo"));
-
-      const out = [];
+      const list = [];
       for (let r = headerIdx + 1; r < rows.length; r++) {
         const row = rows[r];
-        const no = noCol >= 0 ? cleanCell(row[noCol]) : "";
-        const name = nameCol >= 0 ? cleanCell(row[nameCol]) : "";
+        const no = noCol >= 0 ? clean(row[noCol]) : "";
+        const name = nameCol >= 0 ? clean(row[nameCol]) : "";
 
-        // Chuja mistari ya muhtasari au tupu
         if (!name && !no) continue;
-        if (/^\d+$/.test(name) && !no) continue;
+        if (/^\d+$/.test(name) && !/^utulivu-/i.test(no)) continue;
         if (/^(jumla|walio hai|matokeo|maelekezo|orodha)/i.test(name)) continue;
 
-        // Kama jina linaonekana kama namba tupu (mfano "233") na hakuna namba ya Utulivu-, ruka
-        if (/^\d+$/.test(name) && !/^utulivu-/i.test(no)) continue;
-
-        out.push({
+        list.push({
           no: no || "-",
           name: name || "-",
-          phone: phoneCol >= 0 ? cleanCell(row[phoneCol]) : "",
-          street: streetCol >= 0 ? cleanCell(row[streetCol]) : "",
-          idNo: idCol >= 0 ? cleanCell(row[idCol]) : "",
-          status: statusCol >= 0 ? cleanCell(row[statusCol]) : "",
-          notes: notesCol >= 0 ? cleanCell(row[notesCol]) : ""
+          photo: photoCol >= 0 ? normalizePhoto(row[photoCol]) : "",
+          phone: phoneCol >= 0 ? clean(row[phoneCol]) : "",
+          street: streetCol >= 0 ? clean(row[streetCol]) : "",
+          idNo: idCol >= 0 ? clean(row[idCol]) : "",
+          status: statusCol >= 0 ? clean(row[statusCol]) : "",
+          notes: notesCol >= 0 ? clean(row[notesCol]) : ""
         });
       }
-      return out;
+      return list;
     }
 
-    function isActiveMember(statusText) {
-      const s = cleanCell(statusText).toLowerCase();
-      return s.includes("hai") && !s.includes("sio hai") && !s.includes("amefariki");
-    }
-
-    function render(list) {
-      const cards = document.getElementById("cards");
+    function renderSearch() {
+      const q = document.getElementById("q").value.trim().toLowerCase();
       const status = document.getElementById("status");
-      document.getElementById("shown").textContent = String(list.length);
+      const result = document.getElementById("result");
 
-      if (!list.length) {
-        status.textContent = "Hakuna matokeo yaliyopatikana.";
-        cards.innerHTML = "";
+      if (!q) {
+        status.textContent = "Andika jina au namba ya mwanachama kuanza kutafuta.";
+        result.innerHTML = "";
         return;
       }
 
-      status.textContent = `Matokeo: ${list.length} kati ya ${members.length}`;
-      cards.innerHTML = list.map(m => `
-        <article class="card">
-          <div class="card-head">
-            <h2 class="name">${m.name}</h2>
-            <span class="code">${m.no}</span>
+      const matches = members.filter(m =>
+        m.name.toLowerCase().includes(q) ||
+        m.no.toLowerCase().includes(q) ||
+        m.phone.toLowerCase().includes(q) ||
+        m.street.toLowerCase().includes(q) ||
+        m.idNo.toLowerCase().includes(q)
+      );
+
+      if (!matches.length) {
+        status.textContent = "Hakuna mwanachama aliyepatikana.";
+        result.innerHTML = "";
+        return;
+      }
+
+      status.textContent = matches.length === 1
+        ? "Mwanachama aliyepatikana:"
+        : `Wamepatikana wanachama ${matches.length}:`;
+
+      result.innerHTML = matches.map(m => `
+        <article class="profile-card">
+          <div class="profile-top">
+            <img
+              class="photo"
+              src="${m.photo || FALLBACK_PHOTO}"
+              alt="${m.name}"
+              onerror="this.onerror=null;this.src='${FALLBACK_PHOTO}';"
+            />
+            <div>
+              <h2 class="name">${m.name}</h2>
+              <span class="code">${m.no}</span>
+            </div>
           </div>
-          <div class="row">
-            <div class="lbl">Namba ya Simu</div>
-            <div class="val">${m.phone || "-"}</div>
+          <div class="item">
+            <div class="label">Namba ya Simu</div>
+            <div class="value">${m.phone || "-"}</div>
           </div>
-          <div class="row">
-            <div class="lbl">Mtaa / Kitongoji</div>
-            <div class="val">${m.street || "-"}</div>
+          <div class="item">
+            <div class="label">Mtaa / Kitongoji</div>
+            <div class="value">${m.street || "-"}</div>
           </div>
-          <div class="row">
-            <div class="lbl">Namba ya Kitambulisho (NIDA/Kura)</div>
-            <div class="val">${m.idNo || "-"}</div>
+          <div class="item">
+            <div class="label">Namba ya Kitambulisho (NIDA/Kura)</div>
+            <div class="value">${m.idNo || "-"}</div>
           </div>
-          <div class="row">
-            <div class="lbl">Hali ya Uanachama</div>
-            <div class="val">${m.status || "-"}</div>
+          <div class="item">
+            <div class="label">Hali ya Uanachama</div>
+            <div class="value">${m.status || "-"}</div>
           </div>
-          <div class="row">
-            <div class="lbl">Maelezo ya Ziada</div>
-            <div class="val">${m.notes || "-"}</div>
+          <div class="item">
+            <div class="label">Maelezo ya Ziada</div>
+            <div class="value">${m.notes || "-"}</div>
           </div>
         </article>
       `).join("");
     }
 
-    function filterList() {
-      const q = document.getElementById("q").value.trim().toLowerCase();
-      if (!q) return render(members);
-
-      render(members.filter(m =>
-        m.name.toLowerCase().includes(q) ||
-        m.no.toLowerCase().includes(q) ||
-        m.phone.toLowerCase().includes(q) ||
-        m.street.toLowerCase().includes(q) ||
-        m.idNo.toLowerCase().includes(q) ||
-        m.status.toLowerCase().includes(q) ||
-        m.notes.toLowerCase().includes(q)
-      ));
-    }
-
-    async function init() {
+    async function loadData() {
       const status = document.getElementById("status");
       try {
         const res = await fetch(CSV_URL, { cache: "no-store" });
         if (!res.ok) throw new Error();
         const csv = await res.text();
         members = extractMembers(parseCSV(csv));
-
-        document.getElementById("total").textContent = String(members.length);
-        document.getElementById("active").textContent = String(
-          members.filter(m => isActiveMember(m.status)).length
-        );
-        render(members);
+        status.textContent = "Tayari. Andika jina au namba ya mwanachama.";
       } catch {
         status.textContent = "Imeshindwa kuvuta taarifa kutoka Google Sheet.";
       }
     }
 
-    document.getElementById("q").addEventListener("input", filterList);
-    init();
+    document.getElementById("q").addEventListener("input", renderSearch);
+    loadData();
   </script>
 </body>
 </html>
